@@ -22,10 +22,15 @@ class AppTests(unittest.TestCase):
         values = {m.label: m.value for m in at.metric}
         self.assertEqual(values["Jobs shown"], "755")
         self.assertEqual(values["Workers in these jobs"], "154.2M")
-        self.assertTrue(any("21.8M workers are in high-AI, shrinking jobs" in m.value for m in at.markdown))
+        self.assertTrue(any("21.8M workers are in high-exposure, shrinking jobs" in m.value for m in at.markdown))
         at.button_group(key="step").set_value("prioritize").run()
         self.assertFalse(at.exception)
-        self.assertTrue(any("39 jobs are high-AI and shrinking" in m.value for m in at.markdown))
+        self.assertTrue(any("39 jobs are high-exposure and shrinking" in m.value for m in at.markdown))
+        sort_options = at.selectbox(key="sort_label").options
+        self.assertIn("AI exposure", sort_options)
+        self.assertIn("Task AI depth", sort_options)
+        self.assertNotIn("Observed AI exposure", sort_options)
+        self.assertNotIn("Average task penetration", sort_options)
 
     def test_no_match_search(self):
         at = self.start()
@@ -33,6 +38,11 @@ class AppTests(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertEqual(at.metric[0].value, "0")
         self.assertTrue(any("No jobs match" in i.value for i in at.info))
+        self.assertTrue(any("search keyword or filters" in i.value for i in at.info))
+        at.button_group(key="step").set_value("prioritize").run()
+        self.assertFalse(at.exception)
+        self.assertFalse(any("Try a lower" in m.value for m in at.markdown))
+        self.assertFalse(any("Try a lower" in c.value for c in at.caption))
 
     def test_invalid_bounds_suppress_views(self):
         at = self.start()
