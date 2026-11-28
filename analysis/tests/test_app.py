@@ -100,3 +100,98 @@ class FlowTests(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertTrue(at.checkbox(key="emp_lower_on").value)
         self.assertLess(int(at.metric[0].value), 755)
+
+
+@unittest.skipIf(AppTest is None, "streamlit is not installed")
+class RankingTableTests(unittest.TestCase):
+    """Phase 5 fixes for the ② Prioritize ranking table."""
+
+    def open_healthcare_ranking(self):
+        at = AppTest.from_file(APP, default_timeout=90).run()
+        at.button_group(key="preset").set_value("Healthcare").run()
+        at.button_group(key="step").set_value("prioritize").run()
+        at.selectbox(key="sort_label").select("Observed AI exposure").run()
+        self.assertFalse(at.exception)
+        return at
+
+    @staticmethod
+    def table(at):
+        return [d for d in at.dataframe if d.key and d.key.startswith("rank_table")][0].value
+
+    @staticmethod
+    def table_key(at):
+        return [d for d in at.dataframe if d.key and d.key.startswith("rank_table")][0].key
+
+    @staticmethod
+    def notice(at):
+        return " ".join(m.value for m in at.markdown if "0% AI exposure" in m.value)
+
+    def test_healthcare_exposure_sort_is_never_blank(self):  # F1, instructor feedback
+        at = self.open_healthcare_ranking()
+        self.assertEqual(at.metric[0].value, "81")
+        for order in ("Descending", "Ascending"):
+            at.selectbox(key="direction").select(order).run()
+            rows = self.table(at)
+            # By default the shared switch hides 0% jobs, so the first rows always show AI exposure.
+            self.assertEqual(len(rows), 30)
+            self.assertGreater(rows["observed_exposure"].iloc[0], 0)
+            self.assertIn("51 of 81 jobs", self.notice(at))
+        at.button(key="zero_notice_btn").click().run()  # "Show them"
+        rows = self.table(at)
+        self.assertEqual(len(rows), 81)
+        self.assertEqual(rows["observed_exposure"].iloc[0], 0)  # ascending: zeros first...
+        self.assertIn("fill the top of the list", self.notice(at))  # ...and the notice says so
+        self.assertFalse(at.toggle(key="hide_zero").value)  # chart and table share one switch
+
+    def test_job_card_stays_after_sort(self):  # F3
+        at = AppTest.from_file(APP, default_timeout=90).run()
+        at.button_group(key="step").set_value("prioritize").run()
+        old_key = self.table_key(at)
+        at.session_state[old_key] = {"selection": {"rows": [1], "columns": [], "cells": []}}  # click row 2
+        at.run()
+        self.assertEqual(at.session_state["detail_soc"], "43-9021")
+        at.selectbox(key="sort_label").select("Median annual wage").run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state["detail_soc"], "43-9021")  # used to jump to the new row 2
+        new_key = self.table_key(at)
+        self.assertNotEqual(old_key, new_key)  # fresh table: no stale selection, scrolled to the top
+
+
+@unittest.skipIf(AppTest is None, "streamlit is not installed")
+class Phase5LayoutTests(unittest.TestCase):
+    """F5 filter visibility, F6 table layout, F12 chart labels."""
+
+    @staticmethod
+    def filter_line(at):
+        return " ".join(m.value for m in at.markdown if m.value.startswith("<div class=\"active-filters\">"))
+
+    def test_active_quick_view_and_filters_are_visible(self):  # F5
+        at = AppTest.from_file(APP, default_timeout=90).run()
+        self.assertEqual(at.button_group(key="preset").value, "All jobs")
+        self.assertEqual(self.filter_line(at), "")
+        at.button_group(key="preset").set_value("Healthcare").run()
+        self.assertEqual(at.button_group(key="preset").value, "Healthcare")  # pill stays lit
+        line = self.filter_line(at)
+        self.assertIn("Healthcare (doctors, nurses…)", line)  # both industries listed, none hidden
+        self.assertIn("Healthcare support", line)
+        at.text_input(key="search").input("nurse").run()
+        self.assertIsNone(at.button_group(key="preset").value)  # no longer exactly the quick view
+        self.assertIn("Search: “nurse”", self.filter_line(at))
+
+    def test_ranking_table_is_readable(self):  # F6
+        at = AppTest.from_file(APP, default_timeout=90).run()
+        at.button_group(key="step").set_value("prioritize").run()
+        table = [d for d in at.dataframe if d.key and d.key.startswith("rank_table")][0].value
+        self.assertNotIn("task_match_rate", table.columns)
+        self.assertTrue(any(f"{len(table)} jobs" in c.value for c in at.caption))  # job count is shown
+
+    def test_chart_labels_do_not_mislead(self):  # F12
+        at = AppTest.from_file(APP, default_timeout=90).run()
+        self.assertTrue(any("Top 10 of 22 industries" in c.value for c in at.caption))
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("dashboard_app", APP)
+        app = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(app)
+        self.assertEqual(app.share_text(0.001), "<1%")
+        self.assertEqual(app.share_text(0), "0%")
+        self.assertEqual(app.share_text(0.49), "49%")
