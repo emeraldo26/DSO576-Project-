@@ -9,6 +9,8 @@ formatting, controls, and session state.
 """
 from __future__ import annotations
 
+import hashlib
+import html
 import textwrap
 from pathlib import Path
 
@@ -23,23 +25,25 @@ ROOT = Path(__file__).resolve().parent
 CLEAN = ROOT / "data" / "cleaned"
 OCCUPATIONS = CLEAN / "occupation_clean_merged.csv"
 TASKS = CLEAN / "occupation_task_matches.csv"
+# Agreed metric name for observed_exposure (Anthropic's exposure score). F2/F7 rename the rest.
+AI_EXPOSURE = "AI exposure"
 COMPONENTS = ["exposure_component", "decline_component", "employment_component", "task_component"]
 SORT_OPTIONS = {
     "Review priority score": "priority_score",
-    "Observed AI exposure": "observed_exposure",
-    "Average task penetration": "average_task_penetration",
+    "AI exposure": "observed_exposure",
+    "Task AI depth": "average_task_penetration",
     "Employment (2025)": "employment_2025",
     "Median annual wage": "median_annual_wage_2025",
     "Projected employment change": "employment_change_percent_2025_35",
 }
 SCORE_HELP = ("**Score = 100 × (0.40 × exposure + 0.30 × decline + 0.20 × employment + 0.10 × task)**, "
                     "where each component runs from 0 to 1:\n"
-                    "- **Exposure** = observed AI exposure ÷ 0.38496, capped at 1.\n"
+                    "- **AI exposure** = Anthropic's observed occupation-level exposure score ÷ 0.38496, capped at 1. It is not simply the share of tasks using AI.\n"
                     "- **Decline** = projected decline in percentage points ÷ 11.7, capped at 1. Only a "
                     "*negative* BLS projected change counts; growth or no change scores 0.\n"
                     "- **Employment** = log1p(employment_2025 / 1000) ÷ log1p(921220 / 1000), capped at 1 "
                     "(the log keeps very large occupations from dominating).\n"
-                    "- **Task** = average matched-task penetration ÷ 0.3194842391304347, capped at 1.\n\n"
+                    "- **Task AI depth** = average AI penetration across matched O*NET tasks ÷ 0.3194842391304347, capped at 1. This is separate from AI exposure.\n\n"
                     "Reference values are the 95th percentiles of the 755-occupation snapshot and stay fixed "
                     "when you filter or sort. A missing required input makes the score unavailable (sorted last). "
                     "Wages, openings and education are context, not score inputs.\n\n"
@@ -48,8 +52,8 @@ SCORE_HELP = ("**Score = 100 × (0.40 × exposure + 0.30 × decline + 0.20 × em
                     "AI-caused job loss.")
 SORT_HELP = (
     "**Review priority score**: 0–100 screening score (higher = review sooner).  \n"
-    "**Observed AI exposure**: % of the occupation's tasks with observed AI use (Anthropic).  \n"
-    "**Average task penetration**: mean AI penetration across matched O*NET tasks (%).  \n"
+    "**AI exposure**: Anthropic's observed occupation-level AI exposure score, not a direct measure of the share of tasks using AI.\n"
+    "**Task AI depth**: Mean AI penetration across matched O*NET tasks (%). This may differ from AI exposure because the two metrics measure different aspects of AI activity.\n"
     "**Employment (2025)**: BLS employment in persons.  \n"
     "**Median annual wage**: BLS 2025 median, USD.  \n"
     "**Projected employment change**: BLS % change, 2025–35.  \n\n"
@@ -61,9 +65,9 @@ SORT_HELP = (
 BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
 RED, GRAY, INK, MUTED = "#e34948", "#b4b2aa", "#0b0b0b", "#52514e"
 COMPONENT_META = {  # key: (label, weight, colour) — stack order validated for colour-blind separation
-    "exposure_component": ("AI use", 40, BLUE),
+    "exposure_component": ("AI exposure", 40, BLUE),
     "decline_component": ("Shrinking", 30, RED),
-    "task_component": ("AI depth in tasks", 10, YELLOW),
+    "task_component": ("Task AI depth", 10, YELLOW),
     "employment_component": ("Number of workers", 20, AQUA),
 }
 SCORE_SCALE = ["#ecebe7", "#f9cdb6", "#f19a73", "#eb6834", "#b84a1d", "#7a2c0c"]     # priority score, light→dark
@@ -109,6 +113,11 @@ def points(value) -> str:
 
 def score(value) -> str:
     return "Not reported" if missing(value) else f"{value:.1f}"
+
+
+def share_text(value: float) -> str:
+    """Share as a whole percent, but never show a non-zero share as 0% (F12)."""
+    return "<1%" if 0 < value < 0.005 else f"{value:.0%}"
 
 
 def wage(value) -> str:
@@ -194,7 +203,43 @@ def apply_preset():
         st.session_state["groups"] = [label for label, code in labels.items() if code in codes]
     if outlooks:
         st.session_state["outlooks"] = list(outlooks)
-    st.session_state["preset"] = None
+
+
+def matching_preset(groups: dict) -> str | None:
+    """The quick view whose filters are exactly the current ones, so its pill stays lit (F5)."""
+    state = st.session_state
+    others_default = all(state.get(k) == v for k, v in FILTER_DEFAULTS.items() if k not in ("groups", "outlooks"))
+    if not others_default:
+        return None
+    current_codes = sorted(groups[label] for label in state.get("groups", []) if label in groups)
+    for name, (codes, outlooks) in PRESETS.items():
+        if current_codes == sorted(codes or []) and sorted(state.get("outlooks", [])) == sorted(outlooks or []):
+            return name
+    return None
+
+
+def active_filter_chips(groups: dict) -> list[str]:
+    """Plain-language list of every filter that is on, shown under the filter bar (F5)."""
+    state, chips = st.session_state, []
+    names = [short_group(label.split(" · ", 1)[1]) for label in state.get("groups", []) if label in groups]
+    if names:
+        chips.append("Industry: " + ", ".join(names))
+    if state.get("size", "Any size") != "Any size":
+        chips.append("Size: " + state["size"])
+    if state.get("outlooks"):
+        chips.append("Outlook: " + ", ".join(OUTLOOK_LABELS.get(o, o) for o in state["outlooks"]))
+    if state.get("search", "").strip():
+        chips.append(f"Search: “{state['search'].strip()}”")
+    from_size = state.get("size", "Any size") != "Any size"
+    if state.get("emp_lower_on") and not from_size:
+        chips.append(f"Workers ≥ {integer(state['emp_lower'])}")
+    if state.get("emp_upper_on") and not from_size:
+        chips.append(f"Workers ≤ {integer(state['emp_upper'])}")
+    if state.get("exp_lower_on"):
+        chips.append(f"{AI_EXPOSURE} ≥ {state['exp_lower']:g}%")
+    if state.get("exp_upper_on"):
+        chips.append(f"{AI_EXPOSURE} ≤ {state['exp_upper']:g}%")
+    return chips
 
 
 def style(fig: go.Figure, height: int = 420) -> go.Figure:
@@ -223,11 +268,11 @@ def priority_scatter(filtered: pd.DataFrame, threshold: float, hide_zero: bool, 
     if notes:
         st.caption(" · ".join(notes))
     if chart.empty:
-        st.info("Nothing to show. Try showing jobs with no AI use, or change the filters.")
+        st.info("No bubbles to show with the current filters and zero-exposure setting. Turn off the 0% AI exposure switch or change the filters.")
         return None
     chart = chart.copy()
     in_zone = chart["observed_exposure_percent"].ge(threshold) & chart["employment_change_percent_2025_35"].lt(0)
-    chart["zone"] = in_zone.map({True: "High AI + shrinking", False: "Other jobs"})
+    chart["zone"] = in_zone.map({True: "High AI exposure + shrinking", False: "Other jobs"})
     chart["wage_label"] = chart["median_annual_wage_2025"].map(wage)
     chart["employment_label"] = chart["employment_2025"].map(integer)
     for component in COMPONENTS:
@@ -237,22 +282,22 @@ def priority_scatter(filtered: pd.DataFrame, threshold: float, hide_zero: bool, 
         size="employment_2025", size_max=38, hover_name="title",
         **({"color": "priority_score", "range_color": (0, 100), "color_continuous_scale": SCORE_SCALE}
            if by_score else
-           {"color": "zone", "color_discrete_map": {"High AI + shrinking": ORANGE, "Other jobs": GRAY},
-            "category_orders": {"zone": ["High AI + shrinking", "Other jobs"]}}),
+           {"color": "zone", "color_discrete_map": {"High AI exposure + shrinking": ORANGE, "Other jobs": GRAY},
+            "category_orders": {"zone": ["High AI exposure + shrinking", "Other jobs"]}}),
         custom_data=["soc_code", "priority_score"] + [x + "_label" for x in COMPONENTS] +
                     ["observed_exposure_percent", "employment_change_percent_2025_35",
                      "employment_label", "wage_label"],
     )
     fig.update_traces(marker=dict(opacity=0.85, line=dict(color="white", width=1)), hovertemplate=(
         "<b>%{hovertext}</b><br>Priority score: %{customdata[1]:.0f} / 100<br>"
-        "AI use: %{customdata[6]:.0f}% of tasks<br>Job change by 2035: %{customdata[7]:.1f}%<br>"
+        "AI exposure: %{customdata[6]:.0f}%<br>Job change by 2035: %{customdata[7]:.1f}%<br>"
         "Workers: %{customdata[8]}<br>Typical pay: %{customdata[9]}<extra></extra>"))
     x_min = min(chart["employment_change_percent_2025_35"].min(), -1) - 3
     y_max = max(chart["observed_exposure_percent"].max(), threshold) + 8
     fig.add_shape(type="rect", x0=x_min, x1=0, y0=threshold, y1=y_max, layer="below",
                   fillcolor="rgba(235,104,52,0.08)", line=dict(width=0))
     fig.add_annotation(x=x_min, y=y_max, xanchor="left", yanchor="top", showarrow=False,
-                       text="<b>High AI + shrinking</b>",
+                       text="<b>High AI exposure + shrinking</b>",
                        font=dict(color="#b84a1d", size=12), align="left")
     fig.add_vline(x=0, line_dash="dash", line_color=GRAY)
     fig.add_hline(y=threshold, line_dash="dot", line_color=GRAY)
@@ -267,7 +312,7 @@ def priority_scatter(filtered: pd.DataFrame, threshold: float, hide_zero: bool, 
                            arrowcolor=MUTED, arrowwidth=1, arrowhead=0, standoff=4,
                            font=dict(size=11, color=INK), bgcolor="rgba(255,255,255,0.9)")
     fig.update_xaxes(title="← shrinking          Job change by 2035          growing →", ticksuffix="%")
-    fig.update_yaxes(title="AI use (% of tasks)", ticksuffix="%", range=[-2, y_max])
+    fig.update_yaxes(title="AI exposure (%)", ticksuffix="%", range=[-2, y_max])
     fig.update_traces(marker=dict(opacity=0.85))
     fig.update_layout(coloraxis_colorbar=dict(title="Priority<br>score", thickness=12, len=0.7))
     event = st.plotly_chart(style(fig, 540), width="stretch", key="bubble", on_select="rerun",
@@ -315,7 +360,7 @@ def task_bars(top: pd.DataFrame):
         x=data["penetration"] * 100, y=data["label"], orientation="h", width=0.55,
         marker=dict(color=BLUE, cornerradius=4),
         text=data["penetration"].map(lambda v: percentage(v, 0)), textposition="outside", cliponaxis=False,
-        customdata=data[["task"]], hovertemplate="%{customdata[0]}<br>AI use: %{x:.1f}%<extra></extra>"))
+        customdata=data[["task"]], hovertemplate="%{customdata[0]}<br>Task AI depth: %{x:.1f}% AI penetration<extra></extra>"))
     fig.update_yaxes(categoryorder="array", categoryarray=data["label"].tolist()[::-1], title=None)
     fig.update_xaxes(visible=False, range=[0, 112])
     fig = style(fig, 40 + 38 * len(data))
@@ -326,7 +371,7 @@ def task_bars(top: pd.DataFrame):
 # --- Simple one-message charts ------------------------------------------------------------------
 # Each chart answers ONE question. Its bold title is the answer (computed from the current
 # filters); the grey line under it says how to read it. Colour meaning is fixed across the page:
-# orange = priority zone (high AI use AND projected to shrink), blue = AI use, grey = everything else.
+# orange = priority zone (high AI exposure AND projected to shrink), blue = AI exposure, grey = everything else.
 LIGHT_GRAY = "#d9d7d0"
 
 
@@ -434,18 +479,18 @@ def exposure_bands(filtered: pd.DataFrame):
         chart_title("No jobs match your filters")
         return
     exp = data["observed_exposure"]
-    bands = [("None yet (0%)", exp.eq(0)), ("Under 10%", exp.gt(0) & exp.lt(.10)),
+    bands = [("Zero AI exposure (0%)", exp.eq(0)), ("Under 10%", exp.gt(0) & exp.lt(.10)),
              ("10–20%", exp.ge(.10) & exp.lt(.20)), ("20–40%", exp.ge(.20) & exp.lt(.40)),
              ("40% or more", exp.ge(.40))]
     counts = [int(m.sum()) for _, m in bands]
     n, zero = len(data), counts[0]
-    chart_title(f"{zero / n:.0%} of jobs show no AI use yet", None,
-                help="Each bar counts jobs by how many of their everyday tasks people already do with AI "
-                     "(source: Anthropic Economic Index).")
+    chart_title(f"{zero / n:.0%} of jobs have zero observed AI exposure", None,
+                help="A zero exposure score does not mean AI is never used in this occupation. "
+                     "The data reflects observed Claude use (source: Anthropic Economic Index).")
     labels = [b for b, _ in bands]
     simple_bar(labels, counts, colour=["#cde2fb", "#9ec5f4", "#6da7ec", "#2a78d6", "#184f95"],
-               text=[f"{c}" for c in counts], horizontal=False, x_title="AI use (% of tasks)",
-               hover=[f"{l}: {c} jobs ({c / n:.0%})" for l, c in zip(labels, counts)])
+               text=[f"{c}" for c in counts], horizontal=False, x_title="AI exposure (%)",
+               hover=[f"{l}: {c} jobs ({share_text(c / n)})" for l, c in zip(labels, counts)])
 
 
 def worker_split(filtered: pd.DataFrame, threshold: float):
@@ -455,21 +500,23 @@ def worker_split(filtered: pd.DataFrame, threshold: float):
         return
     high = data["observed_exposure"].ge(threshold / 100)
     shrink = data["employment_change_percent_2025_35"].lt(0)
-    groups = [("High AI use + shrinking", high & shrink, ORANGE), ("High AI use + growing", high & ~shrink, BLUE),
-              ("Low AI use + shrinking", ~high & shrink, GRAY), ("Low AI use + growing", ~high & ~shrink, LIGHT_GRAY)]
+    groups = [("High AI exposure + shrinking", high & shrink, ORANGE),
+              ("High AI exposure + growing or stable", high & ~shrink, BLUE),
+              ("Below-threshold exposure + shrinking", ~high & shrink, GRAY),
+              ("Below-threshold exposure + growing or stable", ~high & ~shrink, LIGHT_GRAY)]
     total = data["employment_2025"].sum()
     values = [data.loc[m, "employment_2025"].sum() for _, m, _ in groups]
     zone = values[0]
     if zone == 0:
-        chart_title("No workers in high-AI, shrinking jobs here", "Try a lower “High AI use” setting.")
+        chart_title("No workers in high-exposure, shrinking jobs here", "Try a lower “High AI exposure” setting.")
     else:
-        chart_title(f"{people(zone)} workers are in high-AI, shrinking jobs",
+        chart_title(f"{people(zone)} workers are in high-exposure, shrinking jobs",
                     "1 square = 1% of workers",
-                    help=f"High AI use = AI is used in at least {threshold:.0f}% of the job's tasks. Shrinking = "
+                    help=f"High AI exposure = Anthropic's observed occupation-level exposure score is at least {threshold:.0f}%. It is distinct from Task AI depth. Shrinking = "
                          "the government (BLS) expects fewer of these jobs in 2035 than today.")
     waffle([f"{g} · {people(v)}" for (g, _, _), v in zip(groups, values)], values,
            [c for _, _, c in groups],
-           [f"{g}: {integer(v)} workers ({v / total:.0%}) in {int(m.sum())} jobs" for (g, m, _), v in
+           [f"{g}: {integer(v)} workers ({share_text(v / total)}) in {int(m.sum())} jobs" for (g, m, _), v in
             zip(groups, values)])
 
 
@@ -484,32 +531,35 @@ def sector_share(filtered: pd.DataFrame, threshold: float):
     agg["share"] = agg["high"] / agg["total"]
     agg = agg.loc[agg["share"].gt(0)].sort_values(["share", "group"], ascending=[False, True]).head(10)
     if agg.empty:
-        chart_title("No high-AI jobs here", "Try a lower “High AI use” setting.")
+        chart_title("No jobs meet the high AI exposure threshold", "Try a lower “High AI exposure” setting.")
         return
     top = agg.iloc[0]
-    chart_title(f"{top['group']} uses AI the most" if len(agg) > 1 else
-                f"{top['share']:.0%} of {top['group']} workers are in high-AI jobs",
-                "% of workers in high-AI jobs",
-                help=f"High-AI job = AI is used in at least {threshold:.0f}% of its tasks. Top 10 industries.")
+    chart_title(f"{top['group']} has the largest share of workers in high-exposure jobs" if len(agg) > 1 else
+                f"{top['share']:.0%} of {top['group']} workers are in high-exposure jobs",
+                "% of workers in high-exposure jobs",
+                help=f"High-exposure job = Anthropic's observed occupation-level exposure score is at least {threshold:.0f}%. This is distinct from Task AI depth. Top 10 occupation groups.")
     lollipop(agg["group"].tolist(), agg["share"].tolist(),
-               text=[f"{s:.0%}" for s in agg["share"]],
+               text=[share_text(x) for x in agg["share"]],
                hover=[f"{g}: {people(h)} of {people(t)} workers" for g, h, t in
                       zip(agg["group"], agg["high"], agg["total"])])
+    n_groups = data["group"].nunique()
+    if len(agg) < n_groups:  # F12: say when the chart is cut to the top industries
+        st.caption(f"Top {len(agg)} of {n_groups} industries. The rest have fewer workers in high-exposure jobs.")
 
 
 def sector_zone_workers(filtered: pd.DataFrame, threshold: float):
     zone = filtered.loc[zone_mask(filtered, threshold)].dropna(subset=["employment_2025"])
     if zone.empty:
-        chart_title("No high-AI, shrinking jobs here", "Try a lower “High AI use” setting.")
+        chart_title("No high-exposure, shrinking jobs here", "Try a lower “High AI exposure” setting.")
         return
     agg = (zone.assign(group=zone["occupation_group_name"].map(short_group))
            .groupby("group", as_index=False).agg(workers=("employment_2025", "sum"), jobs=("soc_code", "size"))
            .sort_values(["workers", "group"], ascending=[False, True]))
     total, top = agg["workers"].sum(), agg.iloc[0]
-    chart_title(f"{top['workers'] / total:.0%} of high-AI, shrinking jobs are in {top['group']}",
+    chart_title(f"{top['workers'] / total:.0%} of high-exposure, shrinking jobs are in {top['group']}",
                 None)
     block_map(agg["group"].tolist(), agg["workers"].tolist(),
-              text=[f"{people(w)} · {w / total:.0%}" for w in agg["workers"]],
+              text=[f"{people(w)} · {share_text(w / total)}" for w in agg["workers"]],
               hover=[f"{g}: {integer(w)} workers in {j} jobs" for g, w, j in
                      zip(agg["group"], agg["workers"], agg["jobs"])])
 
@@ -517,7 +567,7 @@ def sector_zone_workers(filtered: pd.DataFrame, threshold: float):
 def education_zone(filtered: pd.DataFrame, threshold: float):
     zone = filtered.loc[zone_mask(filtered, threshold)].dropna(subset=["employment_2025"])
     if zone.empty:
-        chart_title("No high-AI, shrinking jobs here", "Try a lower “High AI use” setting.")
+        chart_title("No high-exposure, shrinking jobs here", "Try a lower “High AI exposure” setting.")
         return
     zone = zone.assign(education=zone["typical_education"].fillna("Not reported"))
     agg = zone.groupby("education", as_index=False).agg(workers=("employment_2025", "sum"),
@@ -545,7 +595,7 @@ def education_zone(filtered: pd.DataFrame, threshold: float):
 def wage_bands(filtered: pd.DataFrame, threshold: float):
     zone = filtered.loc[zone_mask(filtered, threshold)].dropna(subset=["employment_2025"])
     if zone.empty:
-        chart_title("No high-AI, shrinking jobs here", "Try a lower “High AI use” setting.")
+        chart_title("No high-exposure, shrinking jobs here", "Try a lower “High AI exposure” setting.")
         return
     wage_col = zone["median_annual_wage_2025"]
     bands = [("Under $40K", wage_col.lt(40000)), ("$40K–50K", wage_col.ge(40000) & wage_col.lt(50000)),
@@ -571,27 +621,27 @@ def wage_bands(filtered: pd.DataFrame, threshold: float):
 # --- Tables & details ---------------------------------------------------------------------------
 def display_table(rows: pd.DataFrame, height: int | None = None, select_key: str | None = None):
     """Ranked table. With select_key, clicking a row returns that row's SOC code."""
+    # F6: "Task coverage" (a data-matching check) is dropped here; it stays in the job card's "All numbers".
     cols = ["display_rank", "title", "soc_code", "priority_score", "observed_exposure",
             "average_task_penetration", "employment_2025", "median_annual_wage_2025",
-            "employment_change_percent_2025_35", "task_match_rate"]
+            "employment_change_percent_2025_35"]
     table = rows[cols].copy()
-    for field in ("observed_exposure", "average_task_penetration", "task_match_rate"):
+    for field in ("observed_exposure", "average_task_penetration"):
         table[field] = table[field] * 100
     table["median_annual_wage_2025"] = table["median_annual_wage_2025"].map(wage)  # keeps "Not reported"
     config = {
-        "display_rank": st.column_config.NumberColumn("Rank", format="%d", width="small"),
-        "title": st.column_config.TextColumn("Job", width="medium"),
-        "soc_code": st.column_config.TextColumn("SOC"),
+        "display_rank": st.column_config.NumberColumn("Rank", format="%d", width=45),
+        "title": st.column_config.TextColumn("Job", width=290),
+        "soc_code": st.column_config.TextColumn("SOC", width=70),
         "priority_score": st.column_config.ProgressColumn("Priority score", format="%.1f", min_value=0,
-                                                          max_value=100),
-        "observed_exposure": st.column_config.ProgressColumn("AI use", format="%.2f%%",
-                                                             min_value=0, max_value=100),
-        "average_task_penetration": st.column_config.NumberColumn("AI depth in tasks", format="%.2f%%"),
-        "employment_2025": st.column_config.NumberColumn("Workers", format="localized"),
-        "median_annual_wage_2025": st.column_config.TextColumn("Median annual wage"),
-        "employment_change_percent_2025_35": st.column_config.NumberColumn("Job change by 2035",
-                                                                           format="%.1f%%"),
-        "task_match_rate": st.column_config.NumberColumn("Task coverage", format="%.2f%%"),
+                                                          max_value=100, width=115),
+        "observed_exposure": st.column_config.ProgressColumn(AI_EXPOSURE, format="%.1f%%",
+                                                             min_value=0, max_value=100, width=115),
+        "average_task_penetration": st.column_config.NumberColumn("Task AI depth", format="%.1f%%", width=95),
+        "employment_2025": st.column_config.NumberColumn("Workers", format="localized", width=85),
+        "median_annual_wage_2025": st.column_config.TextColumn("Median pay", width=85),
+        "employment_change_percent_2025_35": st.column_config.NumberColumn("Jobs by 2035", format="%+.1f%%",
+                                                                           width=95),
     }
     kwargs = {"height": height} if height else {}
     if select_key is None:
@@ -629,7 +679,7 @@ def details(occupations: pd.DataFrame, tasks: pd.DataFrame, soc: str):
     change = item.get("employment_change_percent_2025_35")
     info_cards([
         ("Priority score", "—" if missing(item.get("priority_score")) else f"{item['priority_score']:.1f} / 100"),
-        ("AI use", percentage(item.get("observed_exposure"), 0)),
+        ("AI exposure", percentage(item.get("observed_exposure"), 0)),
         ("Jobs by 2035", "—" if missing(change) else f"{change:+.1f}%"),
         ("Workers", people(item.get("employment_2025"))),
         ("Median pay", wage(item.get("median_annual_wage_2025"))),
@@ -637,7 +687,7 @@ def details(occupations: pd.DataFrame, tasks: pd.DataFrame, soc: str):
 
     component_bars(pd.DataFrame([item]), height=150)
 
-    st.markdown("**Where AI is used most**")
+    st.markdown("**Task AI depth by task**")
     task_bars(record["top_tasks"])
 
     edu = text_value(item.get("typical_education"))
@@ -654,7 +704,7 @@ def details(occupations: pd.DataFrame, tasks: pd.DataFrame, soc: str):
             "Projected decline (percentage points)": points(item.get("projected_decline_percent_points")),
             "Median annual wage": wage(item.get("median_annual_wage_2025")),
             "Annual openings (persons)": integer(item.get("annual_openings_2025_35")),
-            "Average task penetration": percentage(item.get("average_task_penetration")),
+            "Task AI depth": percentage(item.get("average_task_penetration")),
             "Typical education": text_value(item.get("typical_education")),
             "Related work experience": text_value(item.get("related_work_experience"), category=True),
             "On-the-job training": text_value(item.get("on_the_job_training"), category=True),
@@ -711,6 +761,15 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > div > div.stPlotlyCh
 .job-head p {margin: 0; color: #3d3c39; font-size: .95rem;}
 .next {background: #fff4ee; border: 1px dashed #eb6834; border-radius: 14px; padding: 12px 16px;
        color: #7a2c0c; margin-top: 18px;}
+/* active-filter line under the filter bar (F5) */
+.active-filters {display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .86rem;
+       color: #52514e; margin: 2px 0 0;}
+.active-filters span {background: #fff4ee; border: 1px solid #f9cdb6; color: #7a2c0c; border-radius: 999px;
+       padding: 2px 10px;}
+/* 0% AI exposure notice above the ranking table (F1) */
+.st-key-zero_notice {background: #fff4ee; border: 1px solid #f9cdb6; border-left: 5px solid #eb6834;
+       border-radius: 14px; padding: 10px 16px 10px 18px; margin: 4px 0 8px;}
+.st-key-zero_notice p {margin: 0; color: #7a2c0c; font-size: .95rem;}
 /* step navigator */
 div[data-testid="stButtonGroup"] button {border-radius: 999px !important;}
 </style>
@@ -794,6 +853,7 @@ def main():
 
     # --- Filter bar: same filters drive every step (the sketch's "choose the workforce segment") --
     # One filter bar for everything: quick views, the main filters, and exact ranges in a pop-over.
+    st.session_state["preset"] = matching_preset(groups)
     with st.container(border=True):
         q1, q2, q3 = st.columns([8, 1.6, 1.2], vertical_alignment="center")
         q1.pills("Quick views", list(PRESETS), key="preset", on_change=apply_preset,
@@ -806,11 +866,11 @@ def main():
             emp_upper_on = st.checkbox("Maximum workers", key="emp_upper_on")
             emp_upper = st.number_input("Maximum workers", min_value=0, step=1000, disabled=not emp_upper_on,
                                         key="emp_upper", label_visibility="collapsed")
-            exp_lower_on = st.checkbox("Minimum AI use (%)", key="exp_lower_on")
-            exp_lower = st.number_input("Minimum AI use (%)", min_value=0.0, max_value=100.0, step=0.1,
+            exp_lower_on = st.checkbox("Minimum AI exposure (%)", key="exp_lower_on")
+            exp_lower = st.number_input("Minimum AI exposure (%)", min_value=0.0, max_value=100.0, step=0.1,
                                         disabled=not exp_lower_on, key="exp_lower", label_visibility="collapsed")
-            exp_upper_on = st.checkbox("Maximum AI use (%)", key="exp_upper_on")
-            exp_upper = st.number_input("Maximum AI use (%)", min_value=0.0, max_value=100.0, step=0.1,
+            exp_upper_on = st.checkbox("Maximum AI exposure (%)", key="exp_upper_on")
+            exp_upper = st.number_input("Maximum AI exposure (%)", min_value=0.0, max_value=100.0, step=0.1,
                                         disabled=not exp_upper_on, key="exp_upper", label_visibility="collapsed")
         q3.button("↺ Reset", on_click=reset_filters, width="stretch", key="reset_btn")
         f1, f2, f3, f4, f5 = st.columns([3, 2, 2, 3, 2], vertical_alignment="bottom")
@@ -821,17 +881,16 @@ def main():
                                            key="outlooks", placeholder="Any outlook",
                                            format_func=lambda o: OUTLOOK_LABELS.get(o, o))
         query = f4.text_input("Find a job", key="search", placeholder="e.g. nurse, teacher, 43-9021")
-        threshold = f5.slider("“High AI use” means ≥", 5, 60, 20, step=5, key="threshold", format="%d%%",
-                              help="A job counts as high-AI when AI is used in at least this share of its tasks. "
-                                   "Changes the charts only, never a score.")
-        size_bounds = SIZES[st.session_state.get("size", "Any size")]
-        from_size = (size_bounds[0] is not None) == emp_lower_on and (size_bounds[1] is not None) == emp_upper_on \
-            and st.session_state.get("size", "Any size") != "Any size"
-        active = [label for on, label in [(emp_lower_on and not from_size, "min workers"),
-                                          (emp_upper_on and not from_size, "max workers"),
-                                          (exp_lower_on, "min AI use"), (exp_upper_on, "max AI use")] if on]
-        if active:
-            st.caption("Also filtering by " + ", ".join(active) + " (see More filters)")
+        threshold = f5.slider("“High AI exposure” means ≥", 5, 60, 20, step=5, key="threshold", format="%d%%",
+                              help="A job counts as high-exposure when Anthropic's observed occupation-level "
+                                   "exposure score is at least this value. This score is not the share of tasks "
+                                   "using AI; Task AI depth is measured separately. Changes the charts only, "
+                                   "never a score.")
+        chips = active_filter_chips(groups)
+        if chips:
+            st.markdown('<div class="active-filters"><b>Filters on:</b> '
+                        + "".join(f"<span>{html.escape(c)}</span>" for c in chips) + "</div>",
+                        unsafe_allow_html=True)
 
     # Ranking order is chosen next to the ranking table (step 2) and reused by the shortlist.
     st.session_state.setdefault("sort_label", "Review priority score")
@@ -866,15 +925,14 @@ def main():
                   "—" if summary["employment_2025"] is None else people(summary["employment_2025"]),
                   border=True, help="2025 employment in the jobs shown: "
                   + ("—" if summary["employment_2025"] is None else integer(summary["employment_2025"])))
-        c3.metric("Average AI use",
+        c3.metric("Average AI exposure",
                   "—" if summary["mean_observed_exposure"] is None else
                   percentage(summary["mean_observed_exposure"], 1), border=True,
-                  help="Average across jobs (each job counts once) of the % of tasks done with AI. "
-                       "Not the % of workers using AI.")
+                   help="Average Anthropic observed occupation-level AI exposure score across jobs (each job counts once). It is not the share of tasks using AI or the share of workers using AI; Task AI depth is measured separately.")
         c4.metric("Shrinking jobs", integer(summary["declining_occupation_count"]), border=True,
                   help="Jobs the government (BLS) expects to have fewer workers in 2035 than in 2025.")
         if filtered.empty:
-            st.info("No jobs match. Try fewer filters.")
+            st.info("No jobs match your search or filters. Try changing the search keyword or filters.")
             st.button("Show all jobs", on_click=reset_filters)
 
     # --- Step navigator ---------------------------------------------------------------------------
@@ -894,7 +952,9 @@ def main():
 
 
 def render_explore(filtered, threshold):
-    section("How much AI is in work today?")
+    if filtered.empty:
+        return
+    section("How is AI exposure distributed across jobs?")
     a, b = st.columns(2, gap="large")
     with a:
         exposure_bands(filtered)
@@ -908,7 +968,7 @@ def render_explore(filtered, threshold):
     with b:
         sector_zone_workers(filtered, threshold)
 
-    section("Who works in high-AI, shrinking jobs?")
+    section("Who works in high-exposure, shrinking jobs?")
     a, b = st.columns(2, gap="large")
     with a:
         education_zone(filtered, threshold)
@@ -917,19 +977,44 @@ def render_explore(filtered, threshold):
     next_step("Next: find the jobs to review first →", "prioritize")
 
 
+def flip_hide_zero():
+    st.session_state["hide_zero"] = not st.session_state.get("hide_zero", True)
+
+
+def zero_exposure_notice(n_zero: int, n_total: int, hide_zero: bool, metric: str, ascending: bool):
+    """Explain the 0% AI exposure jobs right above the ranking table, with a one-click show/hide (F1)."""
+    if not n_zero:
+        return
+    count = f"**{n_zero} of {n_total} jobs** have 0% {AI_EXPOSURE}"
+    if hide_zero:
+        text, label = f"{count}. They are hidden from the chart and the table.", "Show them"
+    else:
+        where = ""
+        if metric == "observed_exposure":
+            where = " They fill the top of the list." if ascending else " They are at the end of the list."
+        text, label = (f"{count}: no observed AI exposure in Anthropic's data.{where}", "Hide them")
+    with st.container(key="zero_notice"):
+        left, right = st.columns([5, 1.1], vertical_alignment="center")
+        left.markdown(text)
+        right.button(label, key="zero_notice_btn", on_click=flip_hide_zero, width="stretch")
+
+
 def render_prioritize(all_rows, tasks, filtered, threshold, metric, metric_label, ascending):
+    if filtered.empty:
+        return
     # 1) Comparison chart from the Phase 1 sketch ----------------------------------------------------
     section("Which jobs?")
     zone_n = int(zone_mask(filtered, threshold).sum())
-    chart_title(f"{zone_n} job{'s are' if zone_n != 1 else ' is'} high-AI and shrinking (shaded corner)" if zone_n
-                else "No high-AI, shrinking jobs here",
+    chart_title(f"{zone_n} job{'s are' if zone_n != 1 else ' is'} high-exposure and shrinking (shaded corner)" if zone_n
+                else "No high-exposure, shrinking jobs here",
                 "Click a bubble to see the job",
-                help="The shaded corner = high AI use AND expected to shrink. Neither axis is the chance of "
+                help="The shaded corner = High AI exposure AND expected to shrink. Neither axis is the chance of "
                      "losing a job, and job change is not caused by AI alone.")
     st.session_state.setdefault("hide_zero", True)
     n_zero = int(filtered["observed_exposure"].eq(0).sum())
-    st.toggle(f"Hide {n_zero} jobs with no AI use", key="hide_zero")
-    open_job(priority_scatter(filtered, threshold, st.session_state.get("hide_zero", True)), "bubble")
+    st.toggle(f"Hide {n_zero} jobs with 0% {AI_EXPOSURE} (chart and ranking table)", key="hide_zero")
+    hide_zero = st.session_state.get("hide_zero", True)
+    open_job(priority_scatter(filtered, threshold, hide_zero), "bubble")
 
     # 2) Why the top jobs score high ------------------------------------------------------------------
     section("Why these jobs rank high")
@@ -944,7 +1029,7 @@ def render_prioritize(all_rows, tasks, filtered, threshold, metric, metric_label
     else:
         maxed = int(top_rows["exposure_component"].ge(1).sum())
         lead = top_rows.iloc[0]
-        chart_title("Most top jobs max out on AI use — shrinking and size decide the order"
+        chart_title("Most top jobs max out on AI exposure — shrinking and size decide the order"
                     if maxed * 2 >= len(top_rows) else f"{lead['title']} scores highest here",
                     None,
                     help="Higher score = review sooner. It is a team screening rule, not the chance of losing "
@@ -956,8 +1041,17 @@ def render_prioritize(all_rows, tasks, filtered, threshold, metric, metric_label
     o1, o2, o3 = st.columns([2, 1.3, 3], vertical_alignment="bottom")
     o1.selectbox("Sort by", list(SORT_OPTIONS), key="sort_label", help=SORT_HELP)
     o2.selectbox("Order", ["Descending", "Ascending"], key="direction", help="Descending = high to low.")
-    o3.caption("Click a row to see the job ↓")
-    open_job(display_table(ranked, height=380, select_key="rank_table"), "table")
+    zero_exposure_notice(n_zero, len(filtered), hide_zero, metric, ascending)
+    table_rows = ranked
+    if hide_zero:  # the same switch as the chart, so chart and table always agree (F1)
+        table_rows = backend.rank_occupations(filtered.loc[filtered["observed_exposure"].ne(0)], metric,
+                                              ascending=ascending)
+    # F3: a new key whenever the rows change. The old row selection is dropped (so the job card can't
+    # jump to whatever job now sits in that row) and the table scrolls back to the top.
+    table_key = "rank_table_" + hashlib.md5("|".join(table_rows["soc_code"]).encode()).hexdigest()[:12]
+    order = "low to high" if ascending else "high to low"
+    o3.caption(f"**{len(table_rows)} jobs** · {metric_label}, {order} · click a row to see the job ↓")
+    open_job(display_table(table_rows, height=380, select_key=table_key), "table")
     with st.expander("How is the score calculated?"):
         st.markdown(SCORE_HELP)
 

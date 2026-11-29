@@ -1,6 +1,7 @@
 """Pure reusable analysis functions for the planned dashboard."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from collections.abc import Iterable
 import numpy as np
@@ -127,11 +128,54 @@ def filter_occupations(
         if high is not None:
             result = result.loc[result[column].le(high)]
     if query.strip():
-        query = query.strip()
-        mask = result["title"].str.contains(query, case=False, regex=False, na=False)
-        mask |= result["soc_code"].str.contains(query, case=False, regex=False, na=False)
-        result = result.loc[mask]
+        result = result.loc[search_mask(result, query)]
     return result.reset_index(drop=True)
+
+
+# Everyday words that do not appear in O*NET titles, mapped to title words.
+SEARCH_SYNONYMS = {
+    "doctor": ("physician", "surgeon"),
+    "vet": ("veterinar",),
+    "hr": ("human resources",),
+    "admin": ("administrative",),
+    "coder": ("programmer", "developer"),
+    "cop": ("police",),
+}
+
+
+def _search_tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def _token_matches(token: str, title_words: list[str]) -> bool:
+    """A query word matches the start of a title word (whole word if under 3 letters)."""
+    if len(token) > 3 and token.endswith("s"):
+        token = token[:-1]  # "nurses" also finds "Nurse Practitioners"
+    options = (token, *SEARCH_SYNONYMS.get(token, ()))
+    title = " ".join(title_words)
+    if any(" " in option and f" {option}" in f" {title}" for option in options):
+        return True
+    for word in title_words:
+        for option in options:
+            if (word == option) if len(option) < 3 else word.startswith(option):
+                return True
+    return False
+
+
+def search_mask(occupations: pd.DataFrame, query: str) -> pd.Series:
+    """Match every query word against title words; SOC-like queries match the code prefix.
+
+    Matching on word starts avoids hits inside other words ("AI" no longer
+    matches "Training"). A query with no letters or digits matches nothing.
+    """
+    query = query.strip().lower()
+    if re.fullmatch(r"[\d\-.]+", query):
+        return occupations["soc_code"].astype(str).str.startswith(query)
+    tokens = _search_tokens(query)
+    if not tokens:
+        return pd.Series(False, index=occupations.index)
+    words = occupations["title"].fillna("").map(_search_tokens)
+    return words.map(lambda title_words: all(_token_matches(t, title_words) for t in tokens))
 
 
 def _number_or_none(value):
