@@ -4,7 +4,7 @@
 
 **Due:** Tuesday, December 1 night
 
-**Status:** Skill run, scoped improvement, and local verification complete. The F2 branch is published for team review; team integration and final public deployment verification remain pending.
+**Status:** Skill run and local verification complete. [PR #8](https://github.com/emeraldo26/DSO576-Project-/pull/8) was merged into `main` on November 29, 2026. The F2 improvement is deployed and verified on the [public Streamlit app](https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/).
 
 This section records work completed with Codex on November 29, 2026. The advice decisions below were made by Codex during implementation and should be reviewed by Emerald before submission; they do not claim that Emerald has already personally approved every suggestion.
 
@@ -22,7 +22,7 @@ This section records work completed with Codex on November 29, 2026. The advice 
 
 **Implementation and evidence commit:** [92af468](https://github.com/emeraldo26/DSO576-Project-/commit/92af4682bea7702f2a90fbc408304b5aae9e8a4d)
 
-**Publication status:** GitHub authentication was restored and the branch was pushed on November 29, 2026. [Skill instructions](https://github.com/emeraldo26/DSO576-Project-/blob/phase5-f2-metric-validation/.agents/skills/metric-consistency-review/SKILL.md) and [audit evidence](https://github.com/emeraldo26/DSO576-Project-/tree/phase5-f2-metric-validation/audits/emerald/phase5-f2/) are available for team review.
+**Publication status:** GitHub authentication was restored and the branch was pushed on November 29, 2026. [Skill instructions](https://github.com/emeraldo26/DSO576-Project-/blob/main/.agents/skills/metric-consistency-review/SKILL.md) and [audit evidence](https://github.com/emeraldo26/DSO576-Project-/tree/main/audits/emerald/phase5-f2/) are available for team review.
 
 ### Full PORTS instructions actually used
 
@@ -131,14 +131,16 @@ Do not modify the live app or retrieve private course feedback without access.
 - Independent audit: **755 occupation means checked, 17,760 task pairs checked, zero arithmetic mismatches**.
 - Browser: revised local Family Medicine Physicians card rendered with 0% exposure, 13.13% task depth, 12 matched tasks, and the contextual explanation.
 
-**Live-app verification:** The public app was reachable without sign-in, but it still displayed older labels, including “AI use (% of tasks),” “Average AI use,” and “Where AI is used most.” The live Family Medicine Physicians case displayed 0% AI use and 13.13% Average task penetration in All numbers. This differs from the reviewed latest-main source. The deployed commit and cause of the mismatch were not established. **The new improvement is locally verified, not yet verified on the final public deployment.** See `live-before.ax.txt`, `live-before.jpg` and `browser-checks.md`.
+**Live-app verification:** After merging PR #8, the deployed app was verified at [https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/](https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/). The Streamlit management panel identifies `emeraldo26/dso576-project-`, branch `main`, entry point `app.py`; the app's public-sharing checkbox is enabled. Family Medicine Physicians shows 0% exposure, 13.13% task depth and 12 matched tasks, with the contextual explanation. Chiropractors shows 0%, 9.09% and 11 tasks with the explanation. Computer Programmers shows 53.09% depth across 17 tasks and no zero-exposure notice (the exposure summary rounds 74.51% to 75%). The earlier preview URL points to Chelsea's separate repository/branch and is no longer the README's live-app link. See the [live verification record](https://github.com/emeraldo26/DSO576-Project-/blob/main/audits/emerald/phase5-f2/deployment-verification.json) and [live screenshot](https://github.com/emeraldo26/DSO576-Project-/blob/main/audits/emerald/phase5-f2/live-family-verified.jpg).
 
-**Overall improvement and remaining limitations:** The skill produced reusable independent checks and a clearer interpretation of the two measures at the job-decision point. It did not alter source values, score weights, rankings, or the retained task chart. Original-source reconstruction, the Anthropic exposure formula, and source observation dates were not independently verified. Before submission, the team must review and integrate the published branch, ensure the live app serves the intended repository/branch/build, and repeat the documented live checks. Emerald should review the skill output and advice decisions before presenting them as personal judgments.
+**Overall improvement and remaining limitations:** The skill produced reusable independent checks and a clearer interpretation of the two measures at the job-decision point. It did not alter source values, score weights, rankings, or the retained task chart. Original-source reconstruction, the Anthropic exposure formula, and source observation dates were not independently verified. The merge and live checks are complete; the team should use the updated live link in the video and response letter. Emerald should review the skill output and advice decisions before presenting them as personal judgments.
 
 **Verifiable contribution:** Emerald's assigned Step 2 work is the F2 metric-review skill, independent validation, job-card explanation improvement, and four regression tests, completed with Codex assistance. Xiru's Step 1 metric rename and Chang's other fixes remain credited to their owners.
 
-## Review and deployment handoff
+## Deployment record
 
-The branch is published at [phase5-f2-metric-validation](https://github.com/emeraldo26/DSO576-Project-/tree/phase5-f2-metric-validation). The earlier authentication failure was resolved through GitHub CLI device authorization for emeraldo26. No main-branch merge or deployment was performed.
+[PR #8](https://github.com/emeraldo26/DSO576-Project-/pull/8) was merged at `3382574ecdb95fbbb40b46d3b69c2ab2436a09de`. Streamlit's existing deployment under emeraldo26 was connected to this repository's `main` and `app.py`; it was asleep and was woken to pull the merged code. The management logs show the repository clone and successful startup, and the visible F2 changes were verified on the running app.
 
-Review the skill instructions, the accepted/changed advice decisions, the scoped app change, and the four F2 regression tests. After team approval and integration, verify the public app using the cases in [browser-checks.md](https://github.com/emeraldo26/DSO576-Project-/blob/phase5-f2-metric-validation/audits/emerald/phase5-f2/browser-checks.md). Record the final deployed version and evidence before claiming a live fix.
+**Final live app:** [AI Workforce Investment Planner](https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/)
+
+The public-sharing setting was already enabled and was left unchanged. The instructor and teammates should use this URL. The old `dso576-mvp-preview` app was not modified because it belongs to Chelsea's separate repository, to which emeraldo26 has read-only access. Verification establishes that the visible F2 behavior matches the merged source; the management interface did not expose an exact running commit hash. Original source-data and observation-date limitations remain as described above.

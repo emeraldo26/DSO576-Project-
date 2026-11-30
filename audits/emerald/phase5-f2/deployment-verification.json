@@ -1,0 +1,59 @@
+{
+  "verified_at_pacific": "2026-11-29T19:52:42.891810-08:00",
+  "live_url": "https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/",
+  "public_access": "Streamlit Share dialog: Make this app public checkbox checked; no sharing change made",
+  "repository": "emeraldo26/DSO576-Project-",
+  "branch": "main",
+  "entry_point": "app.py",
+  "merged_pr": "https://github.com/emeraldo26/DSO576-Project-/pull/8",
+  "merged_source_commit": "3382574ecdb95fbbb40b46d3b69c2ab2436a09de",
+  "exact_running_sha": "Not exposed by management UI; repository/branch/entry point and deployed F2 behavior verified",
+  "deployment_action": "Woke the existing emeraldo26 app; logs show clone, dependency install, and successful startup",
+  "observed_runtime": {
+    "python": "3.14.10",
+    "streamlit": "1.67.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "plotly": "6.9.0",
+    "pyarrow": "24.0.0 (platform replaced 26.0.1 during build)"
+  },
+  "cases": [
+    {
+      "soc": "29-1215",
+      "title": "Family Medicine Physicians",
+      "exposure_display": "0%",
+      "task_depth_display": "13.13%",
+      "matched_tasks": 12,
+      "zero_exposure_notice": true
+    },
+    {
+      "soc": "29-1011",
+      "title": "Chiropractors",
+      "exposure_display": "0%",
+      "task_depth_display": "9.09%",
+      "matched_tasks": 11,
+      "zero_exposure_notice": true
+    },
+    {
+      "soc": "15-1251",
+      "title": "Computer Programmers",
+      "exposure_display": "75% (summary rounds)",
+      "task_depth_display": "53.09%",
+      "matched_tasks": 17,
+      "zero_exposure_notice": false
+    }
+  ],
+  "legacy_preview": {
+    "url": "https://dso576-mvp-preview.streamlit.app/",
+    "source_link": "https://github.com/chelseachangz/dso576-project-mvp/blob/mvp-dashboard-update/app.py",
+    "permission": "GitHub API reports emeraldo26 push=false; old deployment left unchanged"
+  },
+  "evidence_sha256": {
+    "deployment-startup.ax.txt": "ab7db011f51e41273d5148f060136a6b0d6b53c3fb68e3d3a48252001d6bf066",
+    "live-programmers-verified.ax.txt": "4b5f2548fc78521296bd13d1331d37459f317dd19fbeda06f1af68910502cb30",
+    "live-chiropractors-verified.ax.txt": "c359bc85c8442ed4d6a8329a27df5d058cfb01c39163e6164b0fb09a5011e6ef",
+    "live-family-verified.jpg": "d0a49a1495350805fbad8df5d5f1f1e5b680f6170a8e60bce71313b67a53c170",
+    "live-public-access.ax.txt": "903060b1482762fb272c22edd4ab68e3a7fce74b66817001ad2e3de224fda3dc",
+    "live-family-verified.ax.txt": "577c45a3f802aaabdd8d5e011cef6ee0ea4eace32cc5aa2781b599f2028eb2cc"
+  }
+}

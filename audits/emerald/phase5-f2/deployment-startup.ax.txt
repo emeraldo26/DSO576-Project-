@@ -1,0 +1,432 @@
+Browser tab: 7, Title: "AI Workforce Investment Planner · Streamlit", URL: "https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/".
+0 AXWebArea AI Workforce Investment Planner · Streamlit, URL: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/
+	1 container
+		35 container streamlitApp
+			36 AXWebArea AI Workforce Investment Planner, URL: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/
+				37 container
+					38 container
+						39 link Description: Skip to main content, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#stMain
+						40 container
+							41 button Share
+							42 button favorite
+							43 button edit
+							44 button source
+							45 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
+						46 container stMain
+							47 container
+								48 text WORKFORCE PLANNING · AI TRANSITION
+								49 heading AI Workforce Investment Planner, Value: 1, ID: ai-workforce-investment-planner
+									50 text AI Workforce Investment Planner
+									51 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#ai-workforce-investment-planner
+								52 text Which U.S. jobs should get AI-transition training first? Anthropic Economic Index · O*NET · BLS 2025–35
+							53 Quick views
+								54 radio button All jobs, Value: 1
+									55 text All jobs
+								56 radio button Office & admin, Value: 0
+									57 text Office & admin
+								58 radio button Tech, Value: 0
+									59 text Tech
+								60 radio button Sales, Value: 0
+									61 text Sales
+								62 radio button Healthcare, Value: 0
+									63 text Healthcare
+								64 radio button Teaching, Value: 0
+									65 text Teaching
+								66 radio button Only shrinking jobs, Value: 0
+									67 text Only shrinking jobs
+							68 pop up button (collapsed) More filters, Secondary Actions: Expand
+								69 text More filters
+							70 button ↺ Reset
+								71 text ↺ Reset
+							72 container
+								73 combo box (collapsed, settable) Description: Industry, ID: react-aria3512940194-:ru:, Secondary Actions: Expand
+								74 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:rq:, Secondary Actions: Expand
+							75 container
+								76 combo box (collapsed, settable) Description: Job size, Value: Any size, ID: react-aria3512940194-:r1d:, Secondary Actions: Expand
+								77 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r19:, Secondary Actions: Expand
+							78 container
+								79 combo box (collapsed, settable) Description: Job outlook, ID: react-aria3512940194-:r1r:, Secondary Actions: Expand
+								80 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r1n:, Secondary Actions: Expand
+							81 container
+								82 text field (settable) Description: Find a job, ID: :r7:
+							83 container
+								84 button Help for “High AI exposure” means ≥
+								85 container Description: “High AI exposure” means ≥, ID: react-aria3512940194-:r26:
+									86 container
+										87 slider (settable, integer) “High AI exposure” means ≥ “High AI exposure” means ≥, Value: 20, ID: react-aria3512940194-:r26:-0
+										88 text 20%
+										89 text 5%
+										90 text 60%
+							91 container
+								92 text Jobs shown
+								93 button Help for Jobs shown
+								94 text 755
+							95 container
+								96 text Workers in these jobs
+								97 button Help for Workers in these jobs
+								98 text 154.2M
+							99 container
+								100 text Average AI exposure
+								101 button Help for Average AI exposure
+								102 text 7.7%
+							103 container
+								104 text Shrinking jobs
+								105 button Help for Shrinking jobs
+								106 text 216
+							107 Step
+								108 radio button ① Explore the landscape, Value: 1
+									109 text ① Explore the landscape
+								110 radio button ② Prioritize jobs, Value: 0
+									111 text ② Prioritize jobs
+								112 radio button ③ Build your shortlist (0), Value: 0
+									113 text ③ Build your shortlist (0)
+							114 heading How is AI exposure distributed across jobs?, Value: 2, ID: how-is-ai-exposure-distributed-across-jobs
+								115 text How is AI exposure distributed across jobs?
+								116 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#how-is-ai-exposure-distributed-across-jobs
+							117 heading 54% of jobs have zero observed AI exposure Help, Value: 5, ID: 54-of-jobs-have-zero-observed-ai-exposure
+								118 container :r4:
+									119 text 54% of jobs have zero observed AI exposure
+									120 button Help
+								121 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#54-of-jobs-have-zero-observed-ai-exposure
+							122 container
+								123 image
+									124 image
+									125 image
+									126 image
+									127 image
+									128 image
+									129 image
+									130 image
+									131 image
+									132 image
+									133 image
+									134 image
+									135 text 410
+									136 text 162
+									137 text 64
+									138 text 84
+									139 text 35
+									140 text Zero AI exposure (0%)
+									141 text Under 10%
+									142 text 10–20%
+									143 text 20–40%
+									144 text 40% or more
+								145 image
+									146 text AI exposure (%)
+								147 image
+							148 heading 21.8M workers are in high-exposure, shrinking jobs Help, Value: 5, ID: 21-8-m-workers-are-in-high-exposure-shrinking-jobs
+								149 container :r2o:
+									150 text 21.8M workers are in high-exposure, shrinking jobs
+									151 button Help
+								152 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#21-8-m-workers-are-in-high-exposure-shrinking-jobs
+							153 text 1 square = 1% of workers
+							154 container
+								155 image
+									156 image
+									157 image
+									158 image
+									159 image
+									160 image
+									161 image
+									162 image
+									163 image
+									164 image
+									165 image
+									166 image
+								167 image
+									168 text High AI exposure + shrinking · 21.8M
+									169 image
+									170 text High AI exposure + growing or stable · 18.5M
+									171 image
+									172 text Below-threshold exposure + shrinking · 19.3M
+									173 image
+									174 text Below-threshold exposure + growing or stable · 94.6M
+									175 image
+								176 image
+							177 heading Which industries?, Value: 2, ID: which-industries
+								178 text Which industries?
+								179 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#which-industries
+							180 heading Tech & math has the largest share of workers in high-exposure jobs Help, Value: 5, ID: tech-and-math-has-the-largest-share-of-workers-in-high-exposure-jobs
+								181 container :r2s:
+									182 text Tech & math has the largest share of workers in high-exposure jobs
+									183 button Help
+								184 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#tech-and-math-has-the-largest-share-of-workers-in-high-exposure-jobs
+							185 text % of workers in high-exposure jobs
+							186 container
+								187 image
+									188 image
+									189 image
+									190 image
+									191 image
+									192 image
+									193 image
+									194 image
+									195 image
+									196 image
+									197 image
+									198 image
+									199 text 96%
+									200 text 72%
+									201 text 67%
+									202 text 61%
+									203 text 47%
+									204 text 44%
+									205 text 33%
+									206 text 21%
+									207 text 11%
+									208 text 3%
+									209 text Healthcare (doctors, nurses…)
+									210 text Management
+									211 text Science
+									212 text Legal
+									213 text Arts, design & media
+									214 text Education
+									215 text Business & finance
+									216 text Office & admin
+									217 text Sales & related
+									218 text Tech & math
+								219 image
+								220 image
+							221 text Top 10 of 22 industries. The rest have fewer workers in high-exposure jobs.
+							222 heading 49% of high-exposure, shrinking jobs are in Office & admin, Value: 5, ID: 49-of-high-exposure-shrinking-jobs-are-in-office-and-admin
+								223 text 49% of high-exposure, shrinking jobs are in Office & admin
+								224 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#49-of-high-exposure-shrinking-jobs-are-in-office-and-admin
+							225 container
+								226 image
+									227 container
+										228 text Office & admin 10.7M · 49%
+									229 container
+										230 text Sales & related 6.8M · 31%
+									231 container
+										232 text Education 1.9M · 9%
+									233 container
+										234 text Tech & math 1.3M · 6%
+									235 container
+										236 text Arts, design & media 646.2K · 3%
+									237 container
+										238 text Legal 404.9K · 2%
+									239 container
+										240 text Healthcare support 42.0K · <1%
+									241 container
+										242 text Science 15.9K · <1%
+								243 image
+								244 image
+							245 heading Who works in high-exposure, shrinking jobs?, Value: 2, ID: who-works-in-high-exposure-shrinking-jobs
+								246 text Who works in high-exposure, shrinking jobs?
+								247 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#who-works-in-high-exposure-shrinking-jobs
+							248 heading 73% need a high-school diploma or less Help, Value: 5, ID: 73-need-a-high-school-diploma-or-less
+								249 container :r31:
+									250 text 73% need a high-school diploma or less
+									251 button Help
+								252 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#73-need-a-high-school-diploma-or-less
+							253 container
+								254 image
+									255 text 19%
+									256 text 54%
+									257 text 14%
+									258 text 13%
+								259 image
+									260 text No diploma needed
+									261 image
+									262 text High school
+									263 image
+									264 text Some college / certificate / associate's
+									265 image
+									266 text Bachelor's or higher
+									267 image
+									268 container
+										269 text 21.8M workers
+								270 image
+							271 heading 66% earn under $50K a year Help, Value: 5, ID: 66-earn-under-50-k-a-year
+								272 container :r34:
+									273 text 66% earn under $50K a year
+									274 button Help
+								275 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#66-earn-under-50-k-a-year
+							276 container
+								277 image
+									278 image
+									279 image
+									280 image
+									281 image
+									282 image
+									283 image
+									284 image
+									285 image
+									286 image
+									287 image
+									288 image
+									289 text 5.0M
+									290 text 9.3M
+									291 text 2.1M
+									292 text 4.7M
+									293 text 567.4K
+									294 text Under $40K
+									295 text $40K–50K
+									296 text $50K–60K
+									297 text $60K–80K
+									298 text $80K or more
+								299 image
+								300 image
+							301 button Next: find the jobs to review first →
+								302 text Next: find the jobs to review first →
+					303 image js-plotly-tester
+		18 container
+			19 container
+				20 text [     UTC     ]  Logs for emeraldo26-dso576-project--app-k5ldx5.streamlit.app/
+			21 text ────────────────────────────────────────────────────────────────────────────────────────
+			22 container
+				23 text [03:49:56]  🖥 Provisioning machine...
+			24 container
+				25 text [03:49:56]  🎛 Preparing system...
+			26 container
+				27 text [03:49:56]  ⛓ Spinning up manager process...
+			304 container
+				305 text [03:49:58]  🚀 Starting up repository: 'dso576-project-', branch: 'main', main module: 'app.py'
+			306 container
+				307 text [03:49:58]  🐙 Cloning repository...
+			308 container
+				309 text [03:50:00]  🐙 Cloning into '/mount/src/dso576-project-'...
+
+			310 container
+				311 text [03:50:00]  🐙 Cloned repository!
+			312 container
+				313 text [03:50:00]  🐙 Pulling code changes from Github...
+			314 container
+				315 text [03:50:01]  📦 Processing dependencies...
+			316 text ──────────────────────────────────────── uv ───────────────────────────────────────────
+			317 text Using uv pip install.
+			318 text Using Python 3.14.10 environment at: /home/adminuser/venv
+			319 text Resolved 38 packages in 417ms
+			320 text Downloading numpy (15.0MiB)
+			321 text Downloading pydeck (10.9MiB)
+			322 text Downloading pandas (11.8MiB)
+			323 text Downloading pillow (6.8MiB)
+			324 text Downloading plotly (9.5MiB)
+			325 text Downloading streamlit (10.7MiB)
+			326 text Downloading pyarrow (52.5MiB)
+			327 text  Downloaded pillow
+			328 text  Downloaded plotly
+			329 text  Downloaded streamlit
+			330 text  Downloaded pydeck
+			331 text  Downloaded numpy
+			332 text  Downloaded pandas
+			333 text  Downloaded pyarrow
+			334 text Prepared 37 packages in 867ms
+			335 text Installed 37 packages in 126ms
+			336 text  + altair==6.3.0
+			337 text  + anyio==4.16.0
+			338 text  + attrs==26.1.0
+			339 text  + charset-normalizer==3.5.3
+			340 text  + click==8.5.1
+			341 text  +[2026-11-30 03:50:03.176143]  et-xmlfile==2.0.0
+			342 text  + h11==0.16.0
+			343 text  + idna==3.20[2026-11-30 03:50:03.176485]
+			344 text  + itsdangerous==2.2.0
+			345 text  + jinja2==3.1.6
+			346 text  + jsonschema==4.26.0
+			347 text  + jsonschema-specifications==[2026-11-30 03:50:03.176911] 2025.9.1
+			348 text  + markupsafe==3.0.[2026-11-30 03:50:03.177099] 4
+			349 text  + narwhals==2.29.0
+			350 text  [2026-11-30 03:50:03.177283] + numpy==2.5.5
+			351 text  + [2026-11-30 03:50:03.177499] openpyxl==3.1.5
+			352 text  + packaging[2026-11-30 03:50:03.177696] ==26.4
+			353 text  + pandas==2.[2026-11-30 03:50:03.177849] 3.3
+			354 text  + pillow==13.0[2026-11-30 03:50:03.178028] .0
+			355 text  + plotly==6.9.0
+			356 text  + protobuf[2026-11-30 03:50:03.178227] ==7.36[2026-11-30 03:50:03.178392] .2
+			357 text  + pyarrow[2026-11-30 03:50:03.178578] ==26.0.1
+			358 text  + pydeck==[2026-11-30 03:50:03.178765] 0.9.3
+			359 text  + python-dateutil==4.0.0
+			360 text  [2026-11-30 03:50:03.178972] + python-multipart==0.0.34
+			361 text  + pytz==2026.6
+			362 text  +[2026-11-30 03:50:03.179164]  referencing==0.37.0
+			363 text  + requests[2026-11-30 03:50:03.179368] ==2.34.2
+			364 text  + rpds-py[2026-11-30 03:50:03.179543] ==2026.9.1
+			365 text  + starlette==1[2026-11-30 03:50:03.179760] .10.0
+			366 text  + streamlit==1[2026-11-30 03:50:03.179938] .67.0
+			367 text  + typing-extensions==4.[2026-11-30 03:50:03.180114] 16.0
+			368 text  + tzdata==2026[2026-11-30 03:50:03.180316] .6
+			369 text  + urllib3==2.8[2026-11-30 03:50:03.180495] .0
+			370 text  + uvicorn==0.55.0
+			371 text  [2026-11-30 03:50:03.180789] + watchdog==7.1.1
+			372 text  [2026-11-30 03:50:03.180974] + websockets==17.4
+			373 text Collecting certifi>=2026.10.19
+			374 text   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+			375 text Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+			376 text Installing collected packages: certifi
+			377 text   Attempting uninstall: certifi
+			378 text     Found existing installation: certifi 2026.11.20
+			379 text     Uninstalling certifi-2026.11.20:
+			380 text       Successfully uninstalled certifi-2026.11.20
+			381 text Successfully installed certifi-2026.11.20
+			382 text Collecting pip>=26.2.2
+			383 text   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+			384 text Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+			385 text    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 4.6 MB/s  0:00:00[2026-11-30 03:50:05.596285]
+			386 text Installing collected packages: pip
+			387 text   Attempting uninstall: pip
+			388 text     Found existing installation: pip 26.2.2
+			389 text     Uninstalling pip-26.2.2:
+			390 text       Successfully uninstalled pip-26.2.2
+			391 text Successfully installed pip-26.3
+			392 text Checking if Streamlit is installed
+			393 text Found Streamlit version 1.67.0 in the environment
+			394 text Detected pyarrow 26.0.1 (known segfault, apache/arrow#50471). Replacing with pyarrow<25.
+			395 text Using uv pip install.
+			396 text Using Python 3.14.10 environment at: /home/adminuser/venv
+			397 text Resolved 1 package in 79ms
+			398 text Downloading pyarrow (46.6MiB)
+			399 text  Downloaded pyarrow
+			400 text Prepared 1 package in 765ms
+			401 text Uninstalled 1 package in 19ms
+			402 text Installed 1 package in 28ms
+			403 text  - pyarrow==26.0.1
+			404 text  + pyarrow==24.0.0[2026-11-30 03:50:11.655380]
+			405 text Installing rich for an improved exception logging
+			406 text Using uv pip install.
+			407 text Using Python 3.14.10 environment at: /home/adminuser/venv
+			408 text Resolved 4 packages in 146ms
+			409 text Downloading pygments (1.2MiB)
+			410 text  Downloaded pygments
+			411 text Prepared 4 packages in 63ms
+			412 text Installed 4 packages in 13ms
+			413 text  + markdown-it-py==[2026-11-30 03:50:12.246265] 4.3.0
+			414 text  + mdurl==0.1.2
+			415 text  + pygments==2.21.0
+			416 text  + rich==15.0.0
+			417 text ────────────────────────────────────────────────────────────────────────────────────────
+			418 container
+				419 text [03:50:12]  🐍 Python dependencies were installed from  /mount/src/dso576-project-/requirements.txt  using  uv .
+			420 text Check if streamlit is installed
+			421 text Streamlit is already installed
+			422 text Collecting certifi>=2026.10.19
+			423 text   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+			424 text Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+			425 text Installing collected packages: certifi
+			426 text   Attempting uninstall: certifi
+			427 text     Found existing installation: certifi 2026.11.20
+			428 text     Uninstalling certifi-2026.11.20:
+			429 text       Successfully uninstalled certifi-2026.11.20
+			430 text Successfully installed certifi-2026.11.20
+			431 text Collecting pip>=26.2.2
+			432 text   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+			433 text Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+			434 text    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 84.0 MB/s  0:00:00
+			435 text Installing collected packages: pip
+			436 text   Attempting uninstall: pip
+			437 text     Found existing installation: pip 26.3
+			438 text     Uninstalling pip-26.3:
+			439 text       Successfully uninstalled pip-26.3
+			440 text Successfully installed pip-26.3
+			441 container
+				442 text [03:50:17]  📦 Processed dependencies!
+			443 text 2026-11-30 03:50:19.696 Uvicorn server started on :::8501
+		28 container
+			29 text main
+			30 text emeraldo26/dso576-project-/main/app.py
+			31 pop up button (collapsed) Secondary Actions: Expand
+				32 image
+			33 button Close manage app panel
+				34 image
+
+The focused UI element is 0 AXWebArea AI Workforce Investment Planner · Streamlit, URL: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/

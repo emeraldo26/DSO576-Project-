@@ -1,0 +1,419 @@
+Browser tab: 7, Title: "AI Workforce Investment Planner · Streamlit", URL: "https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/".
+0 AXWebArea AI Workforce Investment Planner · Streamlit, URL: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/
+	1 container
+		35 container streamlitApp
+			36 AXWebArea AI Workforce Investment Planner, URL: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/
+				37 container
+					313 container
+						772 text Computer Programmers (15-1251), selected 755 options available.
+					315 container
+						316 link Description: Skip to main content, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#stMain
+						317 container
+							318 button Share
+							319 button favorite
+							320 button edit
+							321 button source
+							322 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
+						323 container stMain
+							324 container
+								325 text WORKFORCE PLANNING · AI TRANSITION
+								326 heading AI Workforce Investment Planner, Value: 1, ID: ai-workforce-investment-planner
+									327 text AI Workforce Investment Planner
+									328 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#ai-workforce-investment-planner
+								329 text Which U.S. jobs should get AI-transition training first? Anthropic Economic Index · O*NET · BLS 2025–35
+							330 Quick views
+								331 radio button All jobs, Value: 1
+									332 text All jobs
+								333 radio button Office & admin, Value: 0
+									334 text Office & admin
+								335 radio button Tech, Value: 0
+									336 text Tech
+								337 radio button Sales, Value: 0
+									338 text Sales
+								339 radio button Healthcare, Value: 0
+									340 text Healthcare
+								341 radio button Teaching, Value: 0
+									342 text Teaching
+								343 radio button Only shrinking jobs, Value: 0
+									344 text Only shrinking jobs
+							345 pop up button (collapsed) More filters, Secondary Actions: Expand
+								346 text More filters
+							347 button ↺ Reset
+								348 text ↺ Reset
+							349 container
+								350 combo box (collapsed, settable) Description: Industry, ID: react-aria3512940194-:ru:, Secondary Actions: Expand
+								351 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:rq:, Secondary Actions: Expand
+							352 container
+								353 combo box (collapsed, settable) Description: Job size, Value: Any size, ID: react-aria3512940194-:r1d:, Secondary Actions: Expand
+								354 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r19:, Secondary Actions: Expand
+							355 container
+								356 combo box (collapsed, settable) Description: Job outlook, ID: react-aria3512940194-:r1r:, Secondary Actions: Expand
+								357 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r1n:, Secondary Actions: Expand
+							358 container
+								359 text field (settable) Description: Find a job, ID: :r7:
+							360 container
+								361 button Help for “High AI exposure” means ≥
+								362 container Description: “High AI exposure” means ≥, ID: react-aria3512940194-:r26:
+									363 container
+										364 slider (settable, integer) “High AI exposure” means ≥ “High AI exposure” means ≥, Value: 20, ID: react-aria3512940194-:r26:-0
+										365 text 20%
+										366 text 5%
+										367 text 60%
+							368 container
+								369 text Jobs shown
+								370 button Help for Jobs shown
+								371 text 755
+							372 container
+								373 text Workers in these jobs
+								374 button Help for Workers in these jobs
+								375 text 154.2M
+							376 container
+								377 text Average AI exposure
+								378 button Help for Average AI exposure
+								379 text 7.7%
+							380 container
+								381 text Shrinking jobs
+								382 button Help for Shrinking jobs
+								383 text 216
+							384 Step
+								385 radio button ① Explore the landscape, Value: 0
+									386 text ① Explore the landscape
+								387 radio button ② Prioritize jobs, Value: 1
+									388 text ② Prioritize jobs
+								389 radio button ③ Build your shortlist (0), Value: 0
+									390 text ③ Build your shortlist (0)
+							391 heading Which jobs?, Value: 2, ID: which-jobs
+								392 text Which jobs?
+								393 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#which-jobs
+							394 heading 39 jobs are high-exposure and shrinking (shaded corner) Help, Value: 5, ID: 39-jobs-are-high-exposure-and-shrinking-shaded-corner
+								395 container :r37:
+									396 text 39 jobs are high-exposure and shrinking (shaded corner)
+									397 button Help
+								398 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#39-jobs-are-high-exposure-and-shrinking-shaded-corner
+							399 text Click a bubble to see the job
+							400 container
+								401 switch (settable, boolean) Description: Hide 410 jobs with 0% AI exposure (chart and ranking table), Value: 1
+								402 text Hide 410 jobs with 0% AI exposure (chart and ranking table)
+							403 container
+								404 image
+									405 image
+									406 image
+									407 image
+									408 image
+									409 image
+									410 image
+									411 image
+									412 image
+									413 image
+									414 image
+									415 image
+									416 image
+									417 text −20%
+									418 text 0%
+									419 text 20%
+									420 text 40%
+									421 text 0%
+									422 text 10%
+									423 text 20%
+									424 text 30%
+									425 text 40%
+									426 text 50%
+									427 text 60%
+									428 text 70%
+									429 text 80%
+								430 image
+									431 image
+									432 image
+									433 text 0
+									434 text 20
+									435 text 40
+									436 text 60
+									437 text 80
+									438 text 100
+									439 container
+										440 text Priority score
+									441 text ← shrinking          Job change by 2035          growing →
+									442 text AI exposure (%)
+									443 text High AI exposure + shrinking
+									444 text Data Entry Keyers · 88
+									445 text Secretaries and… · 85
+									446 text Office Clerks, General · 85
+									447 text Switchboard Operators,… · 87
+									448 text Interviewers, Except… · 89
+								449 image
+							450 heading Why these jobs rank high, Value: 2, ID: why-these-jobs-rank-high
+								451 text Why these jobs rank high
+								452 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#why-these-jobs-rank-high
+							453 container
+								454 container Description: Show top, ID: react-aria3512940194-:r3d:
+									455 container
+										456 slider (settable, integer) Show top Show top, Value: 10, ID: react-aria3512940194-:r3d:-0
+										457 text 10 jobs
+										458 text 5 jobs
+										459 text 20 jobs
+							460 heading Most top jobs max out on AI exposure — shrinking and size decide the order Help, Value: 5, ID: most-top-jobs-max-out-on-ai-exposure-shrinking-and-size-decide-the-order
+								461 container :r3j:
+									462 text Most top jobs max out on AI exposure — shrinking and size decide the order
+									463 button Help
+								464 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#most-top-jobs-max-out-on-ai-exposure-shrinking-and-size-decide-the-order
+							465 container
+								466 image
+									467 image
+									468 image
+									469 image
+									470 image
+									471 image
+									472 image
+									473 image
+									474 image
+									475 image
+									476 image
+									477 image
+									478 text 89.1
+									479 text 87.8
+									480 text 86.5
+									481 text 85.4
+									482 text 85.1
+									483 text 84.7
+									484 text 83.6
+									485 text 82.5
+									486 text 81.7
+									487 text 78.9
+									488 text 0
+									489 text 20
+									490 text 40
+									491 text 60
+									492 text 80
+									493 text 100
+									494 text Human Resources Assistants, Except…
+									495 text Telemarketers
+									496 text Computer Programmers
+									497 text Customer Service Representatives
+									498 text Desktop Publishers
+									499 text Secretaries and Administrative…
+									500 text Office Clerks, General
+									501 text Switchboard Operators, Including…
+									502 text Data Entry Keyers
+									503 text Interviewers, Except Eligibility and Loan
+								504 image
+									505 text AI exposure (up to 40)
+									506 image
+									507 text Shrinking (up to 30)
+									508 image
+									509 text Task AI depth (up to 10)
+									510 image
+									511 text Number of workers (up to 20)
+									512 image
+									513 text Priority score (out of 100)
+								514 image
+							515 heading Priority ranking, Value: 2, ID: priority-ranking
+								516 text Priority ranking
+								517 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#priority-ranking
+							518 container
+								519 button Help for Sort by
+								520 combo box (collapsed, settable) Description: Sort by, Value: Review priority score, ID: react-aria3512940194-:r3v:, Secondary Actions: Expand
+								521 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r3r:, Secondary Actions: Expand
+							522 container
+								523 button Help for Order
+								524 combo box (collapsed, settable) Description: Order, Value: Descending, ID: react-aria3512940194-:r4g:, Secondary Actions: Expand
+								525 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r4c:, Secondary Actions: Expand
+							526 container
+								527 text 345 jobs  · Review priority score, high to low · click a row to see the job ↓
+							528 container
+								529 text 410 of 755 jobs  have 0% AI exposure. They are hidden from the chart and the table.
+							530 button Show them
+								531 text Show them
+							532 container
+								533 button Show/hide columns
+								534 button Download as CSV
+								535 button Search
+								536 button Fullscreen
+								537 container
+									538 image
+										539 table
+											540 row Rank Job SOC Priority score AI exposure Task AI depth Workers
+												541 cell (selectable) Rank
+												542 cell (selectable) Job
+												543 cell (selectable) SOC
+												544 cell (selectable) Priority score
+												545 cell (selectable) AI exposure
+												546 cell (selectable) Task AI depth
+												547 cell (selectable) Workers
+											548 container
+												549 row (selectable) 1 Interviewers, Except Eligibility and Loan 43-4111 89.13206534627697 38.51 24.5925 153600
+													550 cell (selectable) Value: 1, ID: glide-cell-1-0
+													551 cell (selectable) Value: Interviewers, Except Eligibility and Loan, ID: glide-cell-2-0
+													552 cell (selectable) Value: 43-4111, ID: glide-cell-3-0
+													553 cell (selectable) Value: 89.13206534627697, ID: glide-cell-4-0
+													554 cell (selectable) Value: 38.51, ID: glide-cell-5-0
+													555 cell (selectable) Value: 24.5925, ID: glide-cell-6-0
+													556 cell (selectable) Value: 153600, ID: glide-cell-7-0
+												557 row (selectable) 2 Data Entry Keyers 43-9021 87.8003677077165 67.07 11.11111111111111 131800
+													558 cell (selectable) Value: 2, ID: glide-cell-1-1
+													559 cell (selectable) Value: Data Entry Keyers, ID: glide-cell-2-1
+													560 cell (selectable) Value: 43-9021, ID: glide-cell-3-1
+													561 cell (selectable) Value: 87.8003677077165, ID: glide-cell-4-1
+													562 cell (selectable) Value: 67.07, ID: glide-cell-5-1
+													563 cell (selectable) Value: 11.11111111111111, ID: glide-cell-6-1
+													564 cell (selectable) Value: 131800, ID: glide-cell-7-1
+												565 row (selectable) 3 Switchboard Operators, Including Answering Service 43-2011 86.538985982275 38.629999999999995 19.19526315789473 35400
+													566 cell (selectable) Value: 3, ID: glide-cell-1-2
+													567 cell (selectable) Value: Switchboard Operators, Including Answering Service, ID: glide-cell-2-2
+													568 cell (selectable) Value: 43-2011, ID: glide-cell-3-2
+													569 cell (selectable) Value: 86.538985982275, ID: glide-cell-4-2
+													570 cell (selectable) Value: 38.629999999999995, ID: glide-cell-5-2
+													571 cell (selectable) Value: 19.19526315789473, ID: glide-cell-6-2
+													572 cell (selectable) Value: 35400, ID: glide-cell-7-2
+												573 row (selectable) 4 Office Clerks, General 43-9061 85.38461538461539 45.04 38.226499999999994 2600000
+													574 cell (selectable) Value: 4, ID: glide-cell-1-3
+													575 cell (selectable) Value: Office Clerks, General, ID: glide-cell-2-3
+													576 cell (selectable) Value: 43-9061, ID: glide-cell-3-3
+													577 cell (selectable) Value: 85.38461538461539, ID: glide-cell-4-3
+													578 cell (selectable) Value: 45.04, ID: glide-cell-5-3
+													579 cell (selectable) Value: 38.226499999999994, ID: glide-cell-6-3
+													580 cell (selectable) Value: 2600000, ID: glide-cell-7-3
+												581 row (selectable) 5 Secretaries and Administrative Assistants, Except Legal, Medical, and Executive 43-6014 85.05302104435548 45.28 30.889032258064507 1889800
+													582 cell (selectable) Value: 5, ID: glide-cell-1-4
+													583 cell (selectable) Value: Secretaries and Administrative Assistants, Except Legal, Medical, and Executive, ID: glide-cell-2-4
+													584 cell (selectable) Value: 43-6014, ID: glide-cell-3-4
+													585 cell (selectable) Value: 85.05302104435548, ID: glide-cell-4-4
+													586 cell (selectable) Value: 45.28, ID: glide-cell-5-4
+													587 cell (selectable) Value: 30.889032258064507, ID: glide-cell-6-4
+													588 cell (selectable) Value: 1889800, ID: glide-cell-7-4
+												589 row (selectable) 6 Desktop Publishers 43-9031 84.72848380106456 46.400000000000006 30.93055555555555 4600
+													590 cell (selectable) Value: 6, ID: glide-cell-1-5
+													591 cell (selectable) Value: Desktop Publishers, ID: glide-cell-2-5
+													592 cell (selectable) Value: 43-9031, ID: glide-cell-3-5
+													593 cell (selectable) Value: 84.72848380106456, ID: glide-cell-4-5
+													594 cell (selectable) Value: 46.400000000000006, ID: glide-cell-5-5
+													595 cell (selectable) Value: 30.93055555555555, ID: glide-cell-6-5
+													596 cell (selectable) Value: 4600, ID: glide-cell-7-5
+												597 row (selectable) 7 Customer Service Representatives 43-4051 83.58974358974359 70.11 45.88153846153846 2666000
+													598 cell (selectable) Value: 7, ID: glide-cell-1-6
+													599 cell (selectable) Value: Customer Service Representatives, ID: glide-cell-2-6
+													600 cell (selectable) Value: 43-4051, ID: glide-cell-3-6
+													601 cell (selectable) Value: 83.58974358974359, ID: glide-cell-4-6
+													602 cell (selectable) Value: 70.11, ID: glide-cell-5-6
+													603 cell (selectable) Value: 45.88153846153846, ID: glide-cell-6-6
+													604 cell (selectable) Value: 2666000, ID: glide-cell-7-6
+												605 row (selectable) 8 Computer Programmers 15-1251 82.53620250831469 74.51 53.08705882352941 110800
+													606 cell (selectable) Value: 8, ID: glide-cell-1-7
+													607 cell (selectable) Value: Computer Programmers, ID: glide-cell-2-7
+													608 cell (selectable) Value: 15-1251, ID: glide-cell-3-7
+													609 cell (selectable) Value: 82.53620250831469, ID: glide-cell-4-7
+													610 cell (selectable) Value: 74.51, ID: glide-cell-5-7
+													611 cell (selectable) Value: 53.08705882352941, ID: glide-cell-6-7
+													612 cell (selectable) Value: 110800, ID: glide-cell-7-7
+												613 row (selectable) 9 Telemarketers 41-9041 81.72052522462934 28.52 32.982499999999995 60900
+													614 cell (selectable) Value: 9, ID: glide-cell-1-8
+													615 cell (selectable) Value: Telemarketers, ID: glide-cell-2-8
+													616 cell (selectable) Value: 41-9041, ID: glide-cell-3-8
+													617 cell (selectable) Value: 81.72052522462934, ID: glide-cell-4-8
+													618 cell (selectable) Value: 28.52, ID: glide-cell-5-8
+													619 cell (selectable) Value: 32.982499999999995, ID: glide-cell-6-8
+													620 cell (selectable) Value: 60900, ID: glide-cell-7-8
+												621 row (selectable) 10 Human Resources Assistants, Except Payroll and Timekeeping 43-4161 78.93485243327967 40.46 30.73473684210526 96500
+													622 cell (selectable) Value: 10, ID: glide-cell-1-9
+													623 cell (selectable) Value: Human Resources Assistants, Except Payroll and Timekeeping, ID: glide-cell-2-9
+													624 cell (selectable) Value: 43-4161, ID: glide-cell-3-9
+													625 cell (selectable) Value: 78.93485243327967, ID: glide-cell-4-9
+													626 cell (selectable) Value: 40.46, ID: glide-cell-5-9
+													627 cell (selectable) Value: 30.73473684210526, ID: glide-cell-6-9
+													628 cell (selectable) Value: 96500, ID: glide-cell-7-9
+												629 row (selectable) 11 Computer User Support Specialists 15-1232 78.37501513967152 46.85 33.200625 750600
+													630 cell (selectable) Value: 11, ID: glide-cell-1-10
+													631 cell (selectable) Value: Computer User Support Specialists, ID: glide-cell-2-10
+													632 cell (selectable) Value: 15-1232, ID: glide-cell-3-10
+													633 cell (selectable) Value: 78.37501513967152, ID: glide-cell-4-10
+													634 cell (selectable) Value: 46.85, ID: glide-cell-5-10
+													635 cell (selectable) Value: 33.200625, ID: glide-cell-6-10
+													636 cell (selectable) Value: 750600, ID: glide-cell-7-10
+									637 image
+							638 button (collapsed) How is the score calculated?, Secondary Actions: Expand
+								639 text How is the score calculated?
+							640 heading Job details, Value: 2, ID: job-details
+								641 text Job details
+								642 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#job-details
+							643 container
+								644 combo box (collapsed, settable) Description: Pick a job, Value: Computer Programmers (15-1251), ID: react-aria3512940194-:r50:, Secondary Actions: Expand
+								645 button Description: Clear value, ID: react-aria3512940194-:r9r:
+								646 pop up button (collapsed) Description: Open, ID: react-aria3512940194-:r4s:, Secondary Actions: Expand
+							647 button ⭐ Add to shortlist
+								648 text ⭐ Add to shortlist
+							649 container
+								650 text TECH & MATH · SHRINKING
+								651 heading Computer Programmers, Value: 3, ID: computer-programmers
+									652 text Computer Programmers
+									653 link Description: Link to heading, Value: emeraldo26-dso576-project--app-k5ldx5.streamlit.app/~/+/#computer-programmers
+								654 text Create, modify, and test the code and scripts that allow computer applications to run.
+							655 container
+								656 text Priority score 82.5 / 100 AI exposure 75% Jobs by 2035 -7.3% Workers 110.8K Median pay $100,390
+							773 container
+								774 image
+									775 image
+									776 image
+									777 image
+									778 image
+									779 image
+									780 image
+									781 image
+									782 image
+									783 image
+									784 image
+									785 image
+									786 text 82.5
+									787 text 0
+									788 text 20
+									789 text 40
+									790 text 60
+									791 text 80
+									792 text 100
+								793 image
+									794 text AI exposure (up to 40)
+									795 image
+									796 text Shrinking (up to 30)
+									797 image
+									798 text Task AI depth (up to 10)
+									799 image
+									800 text Number of workers (up to 20)
+									801 image
+									802 text Priority score (out of 100)
+								803 image
+							688 text Task AI depth by task
+							689 container
+								690 text Task AI depth:  53.09%  across  17 matched tasks  (including zero-valued matches). The chart shows the 5 highest-penetration matched tasks, not all tasks used in the average.
+							804 container
+								805 image
+									806 image
+									807 image
+									808 image
+									809 image
+									810 image
+									811 image
+									812 image
+									813 image
+									814 image
+									815 image
+									816 image
+									817 text 98%
+									818 text 98%
+									819 text 96%
+									820 text 93%
+									821 text 92%
+									822 text Correct errors by making appropriate changes and rechecking…
+									823 text Write, update, and maintain computer programs or software…
+									824 text Perform or direct revision, repair, or expansion of existing…
+									825 text Perform systems analysis and programming tasks to maintain…
+									826 text Investigate whether networks, workstations, the central…
+								827 image
+								828 image
+							829 container
+								830 text 🎓 Bachelor's 🛠 Training: None required 📈 4,400 openings / year
+							831 button (collapsed) All numbers, Secondary Actions: Expand
+								832 text All numbers
+					771 image js-plotly-tester
+		310 button Manage app
+			311 image
+			312 text Manage app
+
+The focused UI element is 644 combo box (collapsed, settable) Description: Pick a job, Value: Computer Programmers (15-1251), ID: react-aria3512940194-:r50:, Secondary Actions: Expand

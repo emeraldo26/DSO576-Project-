@@ -79,3 +79,12 @@ in this sandbox (`TargetClosedError`, Chrome SIGABRT / kill EPERM). Browser
 verification used the connected Codex in-app browser instead. Dependency setup
 initially failed DNS resolution; it succeeded after network permission was
 granted. Neither failure was an app defect.
+
+## R3 follow-up after authorized merge and deployment
+
+Resolved for the team's final app on November 29: PR #8 was merged and F2
+behavior was verified at https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/. The old preview's source button points to
+ChelseaChangZ/DSO576-Project-mvp on mvp-dashboard-update, explaining why this
+repository's main updates were absent there. The existing emeraldo26 deployment
+was woken and successfully loaded main/app.py. README now uses the verified URL.
+See `deployment-verification.json` and the final live browser evidence.

@@ -57,3 +57,21 @@ and the paired metrics in All numbers.
   53.09% task depth, 17 tasks and no zero-exposure notice.
 - Confirm the public labels now say AI exposure, not AI use (% of tasks), and
   both metrics appear in All numbers. Record deployment version and evidence.
+
+## Final deployed verification on November 29
+
+The F2 changes were merged in PR #8 and verified at https://emeraldo26-dso576-project--app-k5ldx5.streamlit.app/. The earlier preview
+URL was linked to Chelsea's separate repository, not this repository's main.
+The emeraldo26 deployment already pointed to `main` / `app.py`; it was woken
+from sleep, cloned the repository, installed dependencies, and started.
+
+Family Medicine Physicians: 0% exposure, 13.13% depth, 12 matched tasks, notice
+present. Chiropractors: 0%, 9.09%, 11, notice present. Computer Programmers:
+53.09%, 17, notice absent; exposure summary rounds to 75%. The public-sharing
+checkbox was already enabled. No access settings were changed.
+
+See `deployment-verification.json`, `deployment-startup.ax.txt`,
+`live-family-verified.ax.txt`, `live-family-verified.jpg`,
+`live-chiropractors-verified.ax.txt`, `live-programmers-verified.ax.txt`,
+and `live-public-access.ax.txt`. Exact runtime SHA was not exposed; observed
+repository/branch and behavior match the merged source.
