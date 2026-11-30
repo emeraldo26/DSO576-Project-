@@ -1,0 +1,46 @@
+test_decline_in_percentage_points (test_app.AppTests.test_decline_in_percentage_points) ... 2026-11-29 18:41:47.712 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_default_view (test_app.AppTests.test_default_view) ... 2026-11-29 18:41:48.423 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_bounds_suppress_views (test_app.AppTests.test_invalid_bounds_suppress_views) ... 2026-11-29 18:41:48.678 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_no_match_search (test_app.AppTests.test_no_match_search) ... 2026-11-29 18:41:49.196 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_reset_persists_after_next_interaction (test_app.AppTests.test_reset_persists_after_next_interaction) ... 2026-11-29 18:41:49.446 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_job_size_filter (test_app.FlowTests.test_job_size_filter) ... 2026-11-29 18:41:50.261 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_shortlist_flow_and_sticky_detail (test_app.FlowTests.test_shortlist_flow_and_sticky_detail) ... 2026-11-29 18:41:50.534 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_active_quick_view_and_filters_are_visible (test_app.Phase5LayoutTests.test_active_quick_view_and_filters_are_visible) ... 2026-11-29 18:41:51.316 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_chart_labels_do_not_mislead (test_app.Phase5LayoutTests.test_chart_labels_do_not_mislead) ... 2026-11-29 18:41:51.665 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-29 18:41:51.866 No runtime found, using MemoryCacheStorageManager
+ok
+test_ranking_table_is_readable (test_app.Phase5LayoutTests.test_ranking_table_is_readable) ... 2026-11-29 18:41:51.867 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_preset_fills_filters (test_app.QuickViewTests.test_preset_fills_filters) ... 2026-11-29 18:41:52.125 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_healthcare_exposure_sort_is_never_blank (test_app.RankingTableTests.test_healthcare_exposure_sort_is_never_blank) ... 2026-11-29 18:41:52.468 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_job_card_stays_after_sort (test_app.RankingTableTests.test_job_card_stays_after_sort) ... 2026-11-29 18:41:53.185 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-29 18:41:53.466 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_clean_tables_load_and_score (test_backend.BackendOnlyChecks.test_clean_tables_load_and_score) ... ok
+test_filters_details_and_shortlist (test_backend.BackendOnlyChecks.test_filters_details_and_shortlist) ... ok
+test_search_matches_word_starts_not_inside_words (test_backend.BackendOnlyChecks.test_search_matches_word_starts_not_inside_words) ... ok
+test_search_synonyms_and_soc_prefix (test_backend.BackendOnlyChecks.test_search_synonyms_and_soc_prefix) ... ok
+test_summary_and_chart_use_clean_data (test_backend.BackendOnlyChecks.test_summary_and_chart_use_clean_data) ... ok
+test_positive_exposure_card_does_not_show_zero_exposure_warning (test_f2_metrics.F2MetricChecks.test_positive_exposure_card_does_not_show_zero_exposure_warning) ... 2026-11-29 18:41:53.837 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_sort_and_table_keep_exposure_and_depth_separate (test_f2_metrics.F2MetricChecks.test_sort_and_table_keep_exposure_and_depth_separate) ... 2026-11-29 18:41:54.270 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_task_depth_uses_every_matched_task_including_zeros (test_f2_metrics.F2MetricChecks.test_task_depth_uses_every_matched_task_including_zeros) ... ok
+test_zero_exposure_job_card_explains_positive_depth (test_f2_metrics.F2MetricChecks.test_zero_exposure_job_card_explains_positive_depth) ... 2026-11-29 18:41:54.961 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+setUpClass (test_phase2.Phase2Checks) ... skipped 'raw-input reconstruction checks skipped; missing data/ files: job_exposure.csv, task_penetration.csv, onet_task_statements.csv, onet_occupation_data.csv, bls_table_1_2_2025_35.csv, bls_occupation_tables_2025_35.xlsx'
+
+----------------------------------------------------------------------
+Ran 22 tests in 7.765s
+
+OK (skipped=1)

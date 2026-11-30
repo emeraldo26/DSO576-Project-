@@ -1,0 +1,38 @@
+test_clean_tables_load_and_score (analysis.tests.test_backend.BackendOnlyChecks.test_clean_tables_load_and_score) ... ok
+test_filters_details_and_shortlist (analysis.tests.test_backend.BackendOnlyChecks.test_filters_details_and_shortlist) ... ok
+test_search_matches_word_starts_not_inside_words (analysis.tests.test_backend.BackendOnlyChecks.test_search_matches_word_starts_not_inside_words) ... ok
+test_search_synonyms_and_soc_prefix (analysis.tests.test_backend.BackendOnlyChecks.test_search_synonyms_and_soc_prefix) ... ok
+test_summary_and_chart_use_clean_data (analysis.tests.test_backend.BackendOnlyChecks.test_summary_and_chart_use_clean_data) ... ok
+test_decline_in_percentage_points (analysis.tests.test_app.AppTests.test_decline_in_percentage_points) ... 2026-11-29 18:40:49.224 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_default_view (analysis.tests.test_app.AppTests.test_default_view) ... 2026-11-29 18:40:49.981 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_bounds_suppress_views (analysis.tests.test_app.AppTests.test_invalid_bounds_suppress_views) ... 2026-11-29 18:40:50.239 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_no_match_search (analysis.tests.test_app.AppTests.test_no_match_search) ... 2026-11-29 18:40:50.723 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_reset_persists_after_next_interaction (analysis.tests.test_app.AppTests.test_reset_persists_after_next_interaction) ... 2026-11-29 18:40:50.962 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_job_size_filter (analysis.tests.test_app.FlowTests.test_job_size_filter) ... 2026-11-29 18:40:51.693 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_shortlist_flow_and_sticky_detail (analysis.tests.test_app.FlowTests.test_shortlist_flow_and_sticky_detail) ... 2026-11-29 18:40:52.003 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_active_quick_view_and_filters_are_visible (analysis.tests.test_app.Phase5LayoutTests.test_active_quick_view_and_filters_are_visible) ... 2026-11-29 18:40:52.782 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_chart_labels_do_not_mislead (analysis.tests.test_app.Phase5LayoutTests.test_chart_labels_do_not_mislead) ... 2026-11-29 18:40:53.128 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-29 18:40:53.330 No runtime found, using MemoryCacheStorageManager
+ok
+test_ranking_table_is_readable (analysis.tests.test_app.Phase5LayoutTests.test_ranking_table_is_readable) ... 2026-11-29 18:40:53.330 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_preset_fills_filters (analysis.tests.test_app.QuickViewTests.test_preset_fills_filters) ... 2026-11-29 18:40:53.591 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_healthcare_exposure_sort_is_never_blank (analysis.tests.test_app.RankingTableTests.test_healthcare_exposure_sort_is_never_blank) ... 2026-11-29 18:40:53.910 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_job_card_stays_after_sort (analysis.tests.test_app.RankingTableTests.test_job_card_stays_after_sort) ... 2026-11-29 18:40:54.665 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-29 18:40:54.961 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.058s
+
+OK

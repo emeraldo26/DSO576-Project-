@@ -1,0 +1,54 @@
+{
+  "date_local": "2026-11-29T18:43:16.264220-08:00",
+  "base_commit": "ff985eb76840b5b241ca1702d17dbc1774fdfa8a",
+  "branch": "phase5-f2-metric-validation",
+  "executor": "Codex in Emerald Ouyang chat; skill executed in this session; no separate agent",
+  "model": "Exact model identifier not exposed",
+  "python": "3.12.8",
+  "packages": {
+    "streamlit": "1.67.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "plotly": "6.9.0",
+    "playwright": "1.65.2"
+  },
+  "input_and_reviewed_file_sha256": {
+    ".agents/skills/metric-consistency-review/SKILL.md": "d8754a9eb7cf8a3e1d4a4e56c76ab58c94df4061025d0a69cce402f873ed9f54",
+    "app.py": "8bec8f0f2c212caf2144269dc7062e90f555a9587b860065754777dddd21d391",
+    "analysis/backend.py": "88a9848d1c39c4d42ea26c9f7e37cfb6fd9c0860ad3a8d380cccdda81b88d89d",
+    "analysis/cleaning.py": "9631dcd415182a755bcf712de76b1477a618659ba5de89bb3d69aad4e6bf82b7",
+    "analysis/tests/test_app.py": "a0bfd2730c17f5a90dabe58a9aa1ed9bc847dac8794637fe86ad6c97e360ef06",
+    "analysis/tests/test_backend.py": "e513fcce713000ea14a62c280af9da3bf27c68d39caebd17d107bc3d41f70d5d",
+    "analysis/tests/test_f2_metrics.py": "4e8845a3e6e676cf7e22979c3b388b937f98387dacd89b12b3341d547fc0fd62",
+    "data/cleaned/occupation_clean_merged.csv": "545fd9865c5607e75852cc5aedd53769f8284f7bc62089abe2e6cd72ef69e47f",
+    "data/cleaned/occupation_task_matches.csv": "e012824629f29ebb430e3cc8b2af3c95acd8eafa215b1f85f143ba9ba5f9ad4a",
+    "audits/emerald/phase5-f2/check_metrics.py": "101adb971019f136f38a9500934eb0402da5dff4509717421b7b415bc88417f6"
+  },
+  "invocation": "Use metric-consistency-review at .agents/skills/metric-consistency-review/SKILL.md to review F2 against latest main, preserve independent evidence, implement justified scoped improvements, and document Step 2.",
+  "commands": [
+    {
+      "command": "git pull --rebase --autostash origin main",
+      "result": "Fast-forward 6e7309d to ff985eb; PR #7 included"
+    },
+    {
+      "command": "python3 audits/emerald/phase5-f2/check_metrics.py",
+      "result": "755 occupation means agree; 52 zero-exposure/positive-depth cases"
+    },
+    {
+      "command": ".venv/bin/python -m unittest analysis.tests.test_backend analysis.tests.test_app -v",
+      "result": "18 tests passed on base app; baseline-tests.log"
+    },
+    {
+      "command": ".venv/bin/python -m unittest analysis.tests.test_f2_metrics -v",
+      "result": "Before fix: four test methods, three subcase failures in two methods; f2-before.log"
+    },
+    {
+      "command": ".venv/bin/python -m unittest discover -s analysis/tests -v",
+      "result": "22 tests passed; one raw-reconstruction class skipped; final-tests.log"
+    },
+    {
+      "command": "Connected in-app browser, public URL and http://localhost:8525",
+      "result": "See browser-checks.md and AX/screenshot evidence"
+    }
+  ]
+}
