@@ -79,7 +79,7 @@ Browser tab: 2, Title: "AI Workforce Investment Planner", URL: "http://localhost
 					79 link Description: Link to heading, Value: localhost:8525/#which-jobs
 				80 heading 39 jobs are high-exposure and shrinking (shaded corner) Help, Value: 5, ID: 39-jobs-are-high-exposure-and-shrinking-shaded-corner
 					81 container :r37:
-						82 text 39 jobs are high-exposure and shrinking (shaded corner) 
+						82 text 39 jobs are high-exposure and shrinking (shaded corner)
 						83 button Help
 					84 link Description: Link to heading, Value: localhost:8525/#39-jobs-are-high-exposure-and-shrinking-shaded-corner
 				85 text Click a bubble to see the job
@@ -149,7 +149,7 @@ Browser tab: 2, Title: "AI Workforce Investment Planner", URL: "http://localhost
 							149 text 20 jobs
 				150 heading Most top jobs max out on AI exposure — shrinking and size decide the order Help, Value: 5, ID: most-top-jobs-max-out-on-ai-exposure-shrinking-and-size-decide-the-order
 					151 container :r3j:
-						152 text Most top jobs max out on AI exposure — shrinking and size decide the order 
+						152 text Most top jobs max out on AI exposure — shrinking and size decide the order
 						153 button Help
 					154 link Description: Link to heading, Value: localhost:8525/#most-top-jobs-max-out-on-ai-exposure-shrinking-and-size-decide-the-order
 				155 container

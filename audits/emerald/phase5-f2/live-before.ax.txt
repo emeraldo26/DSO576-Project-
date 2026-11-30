@@ -83,7 +83,7 @@ Browser tab: 1, Title: "AI Workforce Investment Planner · Streamlit", URL: "htt
 								350 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#which-jobs
 							351 heading 39 jobs are high-AI and shrinking (shaded corner) Help, Value: 5, ID: 39-jobs-are-high-ai-and-shrinking-shaded-corner
 								352 container :r2r:
-									353 text 39 jobs are high-AI and shrinking (shaded corner) 
+									353 text 39 jobs are high-AI and shrinking (shaded corner)
 									354 button Help
 								355 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#39-jobs-are-high-ai-and-shrinking-shaded-corner
 							356 text Click a bubble to see the job
@@ -153,7 +153,7 @@ Browser tab: 1, Title: "AI Workforce Investment Planner · Streamlit", URL: "htt
 										420 text 20 jobs
 							421 heading Most top jobs max out on AI use — shrinking and size decide the order Help, Value: 5, ID: most-top-jobs-max-out-on-ai-use-shrinking-and-size-decide-the-order
 								422 container :r35:
-									423 text Most top jobs max out on AI use — shrinking and size decide the order 
+									423 text Most top jobs max out on AI use — shrinking and size decide the order
 									424 button Help
 								425 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#most-top-jobs-max-out-on-ai-use-shrinking-and-size-decide-the-order
 							426 container
