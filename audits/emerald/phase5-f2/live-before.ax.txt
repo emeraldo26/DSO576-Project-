@@ -1,0 +1,484 @@
+Browser tab: 1, Title: "AI Workforce Investment Planner · Streamlit", URL: "https://dso576-mvp-preview.streamlit.app/".
+0 AXWebArea AI Workforce Investment Planner · Streamlit, URL: dso576-mvp-preview.streamlit.app/
+	1 container
+		2 container streamlitApp
+			3 AXWebArea AI Workforce Investment Planner, URL: dso576-mvp-preview.streamlit.app/~/+/
+				4 container
+					274 container
+						275 link Description: Skip to main content, Value: dso576-mvp-preview.streamlit.app/~/+/#stMain
+						276 container
+							277 button Fork
+							278 button source
+							279 pop up button (collapsed) Description: Main menu, Secondary Actions: Expand
+						280 container stMain
+							281 container
+								282 text WORKFORCE PLANNING · AI TRANSITION
+								283 heading AI Workforce Investment Planner, Value: 1, ID: ai-workforce-investment-planner
+									284 text AI Workforce Investment Planner
+									285 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#ai-workforce-investment-planner
+								286 text Which U.S. jobs should get AI-transition training first? Anthropic Economic Index · O*NET · BLS 2025–35
+							287 Quick views
+								288 radio button All jobs, Value: 0
+									289 text All jobs
+								290 radio button Office & admin, Value: 0
+									291 text Office & admin
+								292 radio button Tech, Value: 0
+									293 text Tech
+								294 radio button Sales, Value: 0
+									295 text Sales
+								296 radio button Healthcare, Value: 0
+									297 text Healthcare
+								298 radio button Teaching, Value: 0
+									299 text Teaching
+								300 radio button Only shrinking jobs, Value: 0
+									301 text Only shrinking jobs
+							302 pop up button (collapsed) More filters, Secondary Actions: Expand
+								303 text More filters
+							304 button ↺ Reset
+								305 text ↺ Reset
+							306 container
+								307 combo box (collapsed, settable) Description: Industry, ID: react-aria9109132207-:rr:, Secondary Actions: Expand
+								308 pop up button (collapsed) Description: Open, ID: react-aria9109132207-:rn:, Secondary Actions: Expand
+							309 container
+								310 combo box (collapsed, settable) Description: Job size, Value: Any size, ID: react-aria9109132207-:r1a:, Secondary Actions: Expand
+								311 pop up button (collapsed) Description: Open, ID: react-aria9109132207-:r16:, Secondary Actions: Expand
+							312 container
+								313 combo box (collapsed, settable) Description: Job outlook, ID: react-aria9109132207-:r1o:, Secondary Actions: Expand
+								314 pop up button (collapsed) Description: Open, ID: react-aria9109132207-:r1k:, Secondary Actions: Expand
+							315 container
+								316 text field (settable) Description: Find a job, ID: :r2l:
+							317 container
+								318 button Help for “High AI use” means ≥
+								319 container Description: “High AI use” means ≥, ID: react-aria9109132207-:r23:
+									320 container
+										321 slider (settable, integer) “High AI use” means ≥ “High AI use” means ≥, Value: 20, ID: react-aria9109132207-:r23:-0
+										322 text 20%
+										323 text 5%
+										324 text 60%
+							325 container
+								326 text Jobs shown
+								327 button Help for Jobs shown
+								328 text 755
+							329 container
+								330 text Workers in these jobs
+								331 button Help for Workers in these jobs
+								332 text 154.2M
+							333 container
+								334 text Average AI use
+								335 button Help for Average AI use
+								336 text 7.7%
+							337 container
+								338 text Shrinking jobs
+								339 button Help for Shrinking jobs
+								340 text 216
+							341 Step
+								342 radio button ① Explore the landscape, Value: 0
+									343 text ① Explore the landscape
+								344 radio button ② Prioritize jobs, Value: 1
+									345 text ② Prioritize jobs
+								346 radio button ③ Build your shortlist (0), Value: 0
+									347 text ③ Build your shortlist (0)
+							348 heading Which jobs?, Value: 2, ID: which-jobs
+								349 text Which jobs?
+								350 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#which-jobs
+							351 heading 39 jobs are high-AI and shrinking (shaded corner) Help, Value: 5, ID: 39-jobs-are-high-ai-and-shrinking-shaded-corner
+								352 container :r2r:
+									353 text 39 jobs are high-AI and shrinking (shaded corner) 
+									354 button Help
+								355 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#39-jobs-are-high-ai-and-shrinking-shaded-corner
+							356 text Click a bubble to see the job
+							357 container
+								358 switch (settable, boolean) Description: Hide 410 jobs with no AI use, Value: 1
+								359 text Hide 410 jobs with no AI use
+							360 container
+								361 image
+									362 image
+									363 image
+									364 image
+									365 image
+									366 image
+									367 image
+									368 image
+									369 image
+									370 image
+									371 image
+									372 image
+									373 image
+									374 text −30%
+									375 text −20%
+									376 text −10%
+									377 text 0%
+									378 text 10%
+									379 text 20%
+									380 text 30%
+									381 text 40%
+									382 text 0%
+									383 text 10%
+									384 text 20%
+									385 text 30%
+									386 text 40%
+									387 text 50%
+									388 text 60%
+									389 text 70%
+									390 text 80%
+								391 image
+									392 image
+									393 image
+									394 text 0
+									395 text 20
+									396 text 40
+									397 text 60
+									398 text 80
+									399 text 100
+									400 container
+										401 text Priority score
+									402 text ← shrinking          Job change by 2035          growing →
+									403 text AI use (% of tasks)
+									404 text High AI + shrinking
+									405 text Data Entry Keyers · 88
+									406 text Secretaries and… · 85
+									407 text Office Clerks, General · 85
+									408 text Switchboard Operators,… · 87
+									409 text Interviewers, Except… · 89
+								410 image
+							411 heading Why these jobs rank high, Value: 2, ID: why-these-jobs-rank-high
+								412 text Why these jobs rank high
+								413 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#why-these-jobs-rank-high
+							414 container
+								415 container Description: Show top, ID: react-aria9109132207-:r2v:
+									416 container
+										417 slider (settable, integer) Show top Show top, Value: 10, ID: react-aria9109132207-:r2v:-0
+										418 text 10 jobs
+										419 text 5 jobs
+										420 text 20 jobs
+							421 heading Most top jobs max out on AI use — shrinking and size decide the order Help, Value: 5, ID: most-top-jobs-max-out-on-ai-use-shrinking-and-size-decide-the-order
+								422 container :r35:
+									423 text Most top jobs max out on AI use — shrinking and size decide the order 
+									424 button Help
+								425 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#most-top-jobs-max-out-on-ai-use-shrinking-and-size-decide-the-order
+							426 container
+								427 image
+									428 image
+									429 image
+									430 image
+									431 image
+									432 image
+									433 image
+									434 image
+									435 image
+									436 image
+									437 image
+									438 image
+									439 text 89.1
+									440 text 87.8
+									441 text 86.5
+									442 text 85.4
+									443 text 85.1
+									444 text 84.7
+									445 text 83.6
+									446 text 82.5
+									447 text 81.7
+									448 text 78.9
+									449 text 0
+									450 text 20
+									451 text 40
+									452 text 60
+									453 text 80
+									454 text 100
+									455 text Human Resources Assistants, Except…
+									456 text Telemarketers
+									457 text Computer Programmers
+									458 text Customer Service Representatives
+									459 text Desktop Publishers
+									460 text Secretaries and Administrative…
+									461 text Office Clerks, General
+									462 text Switchboard Operators, Including…
+									463 text Data Entry Keyers
+									464 text Interviewers, Except Eligibility and Loan
+								465 image
+									466 text AI use (up to 40)
+									467 image
+									468 text Shrinking (up to 30)
+									469 image
+									470 text AI depth in tasks (up to 10)
+									471 image
+									472 text Number of workers (up to 20)
+									473 image
+									474 text Priority score (out of 100)
+								475 image
+							476 heading Priority ranking, Value: 2, ID: priority-ranking
+								477 text Priority ranking
+								478 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#priority-ranking
+							479 container
+								480 button Help for Sort by
+								481 combo box (collapsed, settable) Description: Sort by, Value: Review priority score, ID: react-aria9109132207-:r3h:, Secondary Actions: Expand
+								482 pop up button (collapsed) Description: Open, ID: react-aria9109132207-:r3d:, Secondary Actions: Expand
+							483 container
+								484 button Help for Order
+								485 combo box (collapsed, settable) Description: Order, Value: Descending, ID: react-aria9109132207-:r42:, Secondary Actions: Expand
+								486 pop up button (collapsed) Description: Open, ID: react-aria9109132207-:r3u:, Secondary Actions: Expand
+							487 text Click a row to see the job ↓
+							488 container
+								489 button Show/hide columns
+								490 button Download as CSV
+								491 button Search
+								492 button Fullscreen
+								493 container
+									494 image
+										495 table
+											496 row Rank Job SOC Priority score AI use AI depth in tasks Workers Median annual wage Job change by 2035
+												497 cell (selectable) Rank
+												498 cell (selectable) Job
+												499 cell (selectable) SOC
+												500 cell (selectable) Priority score
+												501 cell (selectable) AI use
+												502 cell (selectable) AI depth in tasks
+												503 cell (selectable) Workers
+												504 cell (selectable) Median annual wage
+												505 cell (selectable) Job change by 2035
+											506 container
+												507 row (selectable) 1 Interviewers, Except Eligibility and Loan 43-4111 89.13206534627697 38.51 24.5925 153600 $45,920 -10.4
+													508 cell (selectable) Value: 1, ID: glide-cell-1-0
+													509 cell (selectable) Value: Interviewers, Except Eligibility and Loan, ID: glide-cell-2-0
+													510 cell (selectable) Value: 43-4111, ID: glide-cell-3-0
+													511 cell (selectable) Value: 89.13206534627697, ID: glide-cell-4-0
+													512 cell (selectable) Value: 38.51, ID: glide-cell-5-0
+													513 cell (selectable) Value: 24.5925, ID: glide-cell-6-0
+													514 cell (selectable) Value: 153600, ID: glide-cell-7-0
+													515 cell (selectable) Value: $45,920, ID: glide-cell-8-0
+													516 cell (selectable) Value: -10.4, ID: glide-cell-9-0
+												517 row (selectable) 2 Data Entry Keyers 43-9021 87.8003677077165 67.07 11.11111111111111 131800 $41,340 -25.5
+													518 cell (selectable) Value: 2, ID: glide-cell-1-1
+													519 cell (selectable) Value: Data Entry Keyers, ID: glide-cell-2-1
+													520 cell (selectable) Value: 43-9021, ID: glide-cell-3-1
+													521 cell (selectable) Value: 87.8003677077165, ID: glide-cell-4-1
+													522 cell (selectable) Value: 67.07, ID: glide-cell-5-1
+													523 cell (selectable) Value: 11.11111111111111, ID: glide-cell-6-1
+													524 cell (selectable) Value: 131800, ID: glide-cell-7-1
+													525 cell (selectable) Value: $41,340, ID: glide-cell-8-1
+													526 cell (selectable) Value: -25.5, ID: glide-cell-9-1
+												527 row (selectable) 3 Switchboard Operators, Including Answering Service 43-2011 86.538985982275 38.629999999999995 19.19526315789473 35400 $38,630 -26
+													528 cell (selectable) Value: 3, ID: glide-cell-1-2
+													529 cell (selectable) Value: Switchboard Operators, Including Answering Service, ID: glide-cell-2-2
+													530 cell (selectable) Value: 43-2011, ID: glide-cell-3-2
+													531 cell (selectable) Value: 86.538985982275, ID: glide-cell-4-2
+													532 cell (selectable) Value: 38.629999999999995, ID: glide-cell-5-2
+													533 cell (selectable) Value: 19.19526315789473, ID: glide-cell-6-2
+													534 cell (selectable) Value: 35400, ID: glide-cell-7-2
+													535 cell (selectable) Value: $38,630, ID: glide-cell-8-2
+													536 cell (selectable) Value: -26, ID: glide-cell-9-2
+												537 row (selectable) 4 Office Clerks, General 43-9061 85.38461538461539 45.04 38.226499999999994 2600000 $45,010 -6
+													538 cell (selectable) Value: 4, ID: glide-cell-1-3
+													539 cell (selectable) Value: Office Clerks, General, ID: glide-cell-2-3
+													540 cell (selectable) Value: 43-9061, ID: glide-cell-3-3
+													541 cell (selectable) Value: 85.38461538461539, ID: glide-cell-4-3
+													542 cell (selectable) Value: 45.04, ID: glide-cell-5-3
+													543 cell (selectable) Value: 38.226499999999994, ID: glide-cell-6-3
+													544 cell (selectable) Value: 2600000, ID: glide-cell-7-3
+													545 cell (selectable) Value: $45,010, ID: glide-cell-8-3
+													546 cell (selectable) Value: -6, ID: glide-cell-9-3
+												547 row (selectable) 5 Secretaries and Administrative Assistants, Except Legal, Medical, and Executive 43-6014 85.05302104435548 45.28 30.889032258064507 1889800 $47,540 -6
+													548 cell (selectable) Value: 5, ID: glide-cell-1-4
+													549 cell (selectable) Value: Secretaries and Administrative Assistants, Except Legal, Medical, and Executive, ID: glide-cell-2-4
+													550 cell (selectable) Value: 43-6014, ID: glide-cell-3-4
+													551 cell (selectable) Value: 85.05302104435548, ID: glide-cell-4-4
+													552 cell (selectable) Value: 45.28, ID: glide-cell-5-4
+													553 cell (selectable) Value: 30.889032258064507, ID: glide-cell-6-4
+													554 cell (selectable) Value: 1889800, ID: glide-cell-7-4
+													555 cell (selectable) Value: $47,540, ID: glide-cell-8-4
+													556 cell (selectable) Value: -6, ID: glide-cell-9-4
+												557 row (selectable) 6 Desktop Publishers 43-9031 84.72848380106456 46.400000000000006 30.93055555555555 4600 $55,290 -14.5
+													558 cell (selectable) Value: 6, ID: glide-cell-1-5
+													559 cell (selectable) Value: Desktop Publishers, ID: glide-cell-2-5
+													560 cell (selectable) Value: 43-9031, ID: glide-cell-3-5
+													561 cell (selectable) Value: 84.72848380106456, ID: glide-cell-4-5
+													562 cell (selectable) Value: 46.400000000000006, ID: glide-cell-5-5
+													563 cell (selectable) Value: 30.93055555555555, ID: glide-cell-6-5
+													564 cell (selectable) Value: 4600, ID: glide-cell-7-5
+													565 cell (selectable) Value: $55,290, ID: glide-cell-8-5
+													566 cell (selectable) Value: -14.5, ID: glide-cell-9-5
+												567 row (selectable) 7 Customer Service Representatives 43-4051 83.58974358974359 70.11 45.88153846153846 2666000 $44,770 -5.3
+													568 cell (selectable) Value: 7, ID: glide-cell-1-6
+													569 cell (selectable) Value: Customer Service Representatives, ID: glide-cell-2-6
+													570 cell (selectable) Value: 43-4051, ID: glide-cell-3-6
+													571 cell (selectable) Value: 83.58974358974359, ID: glide-cell-4-6
+													572 cell (selectable) Value: 70.11, ID: glide-cell-5-6
+													573 cell (selectable) Value: 45.88153846153846, ID: glide-cell-6-6
+													574 cell (selectable) Value: 2666000, ID: glide-cell-7-6
+													575 cell (selectable) Value: $44,770, ID: glide-cell-8-6
+													576 cell (selectable) Value: -5.3, ID: glide-cell-9-6
+												577 row (selectable) 8 Computer Programmers 15-1251 82.53620250831469 74.51 53.08705882352941 110800 $100,390 -7.3
+													578 cell (selectable) Value: 8, ID: glide-cell-1-7
+													579 cell (selectable) Value: Computer Programmers, ID: glide-cell-2-7
+													580 cell (selectable) Value: 15-1251, ID: glide-cell-3-7
+													581 cell (selectable) Value: 82.53620250831469, ID: glide-cell-4-7
+													582 cell (selectable) Value: 74.51, ID: glide-cell-5-7
+													583 cell (selectable) Value: 53.08705882352941, ID: glide-cell-6-7
+													584 cell (selectable) Value: 110800, ID: glide-cell-7-7
+													585 cell (selectable) Value: $100,390, ID: glide-cell-8-7
+													586 cell (selectable) Value: -7.3, ID: glide-cell-9-7
+												587 row (selectable) 9 Telemarketers 41-9041 81.72052522462934 28.52 32.982499999999995 60900 $35,450 -21.4
+													588 cell (selectable) Value: 9, ID: glide-cell-1-8
+													589 cell (selectable) Value: Telemarketers, ID: glide-cell-2-8
+													590 cell (selectable) Value: 41-9041, ID: glide-cell-3-8
+													591 cell (selectable) Value: 81.72052522462934, ID: glide-cell-4-8
+													592 cell (selectable) Value: 28.52, ID: glide-cell-5-8
+													593 cell (selectable) Value: 32.982499999999995, ID: glide-cell-6-8
+													594 cell (selectable) Value: 60900, ID: glide-cell-7-8
+													595 cell (selectable) Value: $35,450, ID: glide-cell-8-8
+													596 cell (selectable) Value: -21.4, ID: glide-cell-9-8
+												597 row (selectable) 10 Human Resources Assistants, Except Payroll and Timekeeping 43-4161 78.93485243327967 40.46 30.73473684210526 96500 $50,610 -6.2
+													598 cell (selectable) Value: 10, ID: glide-cell-1-9
+													599 cell (selectable) Value: Human Resources Assistants, Except Payroll and Timekeeping, ID: glide-cell-2-9
+													600 cell (selectable) Value: 43-4161, ID: glide-cell-3-9
+													601 cell (selectable) Value: 78.93485243327967, ID: glide-cell-4-9
+													602 cell (selectable) Value: 40.46, ID: glide-cell-5-9
+													603 cell (selectable) Value: 30.73473684210526, ID: glide-cell-6-9
+													604 cell (selectable) Value: 96500, ID: glide-cell-7-9
+													605 cell (selectable) Value: $50,610, ID: glide-cell-8-9
+													606 cell (selectable) Value: -6.2, ID: glide-cell-9-9
+												607 row (selectable) 11 Computer User Support Specialists 15-1232 78.37501513967152 46.85 33.200625 750600 $61,860 -3.5
+													608 cell (selectable) Value: 11, ID: glide-cell-1-10
+													609 cell (selectable) Value: Computer User Support Specialists, ID: glide-cell-2-10
+													610 cell (selectable) Value: 15-1232, ID: glide-cell-3-10
+													611 cell (selectable) Value: 78.37501513967152, ID: glide-cell-4-10
+													612 cell (selectable) Value: 46.85, ID: glide-cell-5-10
+													613 cell (selectable) Value: 33.200625, ID: glide-cell-6-10
+													614 cell (selectable) Value: 750600, ID: glide-cell-7-10
+													615 cell (selectable) Value: $61,860, ID: glide-cell-8-10
+													616 cell (selectable) Value: -3.5, ID: glide-cell-9-10
+									617 image
+							618 button (collapsed) How is the score calculated?, Secondary Actions: Expand
+								619 text How is the score calculated?
+							620 heading Job details, Value: 2, ID: job-details
+								621 text Job details
+								622 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#job-details
+							623 container
+								624 combo box (collapsed, settable) Description: Pick a job, Value: Family Medicine Physicians (29-1215), ID: react-aria9109132207-:r4i:, Secondary Actions: Expand
+								625 button Description: Clear value, ID: react-aria9109132207-:r9f:
+								626 pop up button (collapsed) Description: Open, ID: react-aria9109132207-:r4e:, Secondary Actions: Expand
+							628 button ⭐ Add to shortlist
+								629 text ⭐ Add to shortlist
+							630 container
+								631 text HEALTHCARE (DOCTORS, NURSES…) · GROWING
+								632 heading Family Medicine Physicians, Value: 3, ID: family-medicine-physicians
+									633 text Family Medicine Physicians
+									634 link Description: Link to heading, Value: dso576-mvp-preview.streamlit.app/~/+/#family-medicine-physicians
+								635 text Diagnose, treat, and provide preventive care to individuals and families across the lifespan.
+							636 container
+								637 text Priority score 18.0 / 100 AI use 0% Jobs by 2035 +3.3% Workers 114.3K Median pay $244,180
+							638 container
+								639 image
+									640 image
+									641 image
+									642 image
+									643 image
+									644 image
+									645 image
+									646 image
+									647 image
+									648 image
+									649 image
+									650 image
+									651 text 18.0
+									652 text 0
+									653 text 20
+									654 text 40
+									655 text 60
+									656 text 80
+									657 text 100
+								658 image
+									659 text AI use (up to 40)
+									660 image
+									661 text Shrinking (up to 30)
+									662 image
+									663 text AI depth in tasks (up to 10)
+									664 image
+									665 text Number of workers (up to 20)
+									666 image
+									667 text Priority score (out of 100)
+								668 image
+							669 text Where AI is used most
+							670 container
+								671 image
+									672 image
+									673 image
+									674 image
+									675 image
+									676 image
+									677 image
+									678 image
+									679 image
+									680 image
+									681 image
+									682 image
+									683 text 85%
+									684 text 72%
+									685 text 0%
+									686 text 0%
+									687 text 0%
+									688 text Direct and coordinate activities of nurses, students,…
+									689 text Coordinate work with nurses, social workers, rehabilitation…
+									690 text Advise patients and community members concerning diet,…
+									691 text Collect, record, and maintain patient information, such as…
+									692 text Explain procedures and discuss test results or prescribed…
+								693 image
+								694 image
+							695 container
+								696 text 🎓 Doctorate / professional 🛠 Training: Internship / residency 📈 2,900 openings / year
+							697 container
+								698 button (expanded) All numbers, Secondary Actions: Collapse
+									699 text All numbers
+								700 container
+									701 button Show/hide columns
+									702 button Download as CSV
+									703 button Search
+									704 button Fullscreen
+									705 container
+										706 image
+											707 table
+												708 row Measure Value
+													709 cell (selectable) Measure
+													710 cell (selectable) Value
+												711 container
+													712 row (selectable) Employment (2025 persons) 114,300
+														713 cell (selectable) Value: Employment (2025 persons), ID: glide-cell-0-0
+														714 cell (selectable) Value: 114,300, ID: glide-cell-1-0
+													715 row (selectable) Projected change (2025–35) 3.3%
+														716 cell (selectable) Value: Projected change (2025–35), ID: glide-cell-0-1
+														717 cell (selectable) Value: 3.3%, ID: glide-cell-1-1
+													718 row (selectable) Projected decline (percentage points) 0.0 pp
+														719 cell (selectable) Value: Projected decline (percentage points), ID: glide-cell-0-2
+														720 cell (selectable) Value: 0.0 pp, ID: glide-cell-1-2
+													721 row (selectable) Median annual wage $244,180
+														722 cell (selectable) Value: Median annual wage, ID: glide-cell-0-3
+														723 cell (selectable) Value: $244,180, ID: glide-cell-1-3
+													724 row (selectable) Annual openings (persons) 2,900
+														725 cell (selectable) Value: Annual openings (persons), ID: glide-cell-0-4
+														726 cell (selectable) Value: 2,900, ID: glide-cell-1-4
+													727 row (selectable) Average task penetration 13.13%
+														728 cell (selectable) Value: Average task penetration, ID: glide-cell-0-5
+														729 cell (selectable) Value: 13.13%, ID: glide-cell-1-5
+													730 row (selectable) Typical education Doctoral or professional degree
+														731 cell (selectable) Value: Typical education, ID: glide-cell-0-6
+														732 cell (selectable) Value: Doctoral or professional degree, ID: glide-cell-1-6
+													733 row (selectable) Related work experience None required
+														734 cell (selectable) Value: Related work experience, ID: glide-cell-0-7
+														735 cell (selectable) Value: None required, ID: glide-cell-1-7
+													736 row (selectable) On-the-job training Internship/residency
+														737 cell (selectable) Value: On-the-job training, ID: glide-cell-0-8
+														738 cell (selectable) Value: Internship/residency, ID: glide-cell-1-8
+													739 row (selectable) Matched / total tasks 12 / 12
+														740 cell (selectable) Value: Matched / total tasks, ID: glide-cell-0-9
+														741 cell (selectable) Value: 12 / 12, ID: glide-cell-1-9
+													742 row (selectable) Task match rate 100.00%
+														743 cell (selectable) Value: Task match rate, ID: glide-cell-0-10
+														744 cell (selectable) Value: 100.00%, ID: glide-cell-1-10
+													745 row (selectable) Description source (O*NET) 29-1215.00
+														746 cell (selectable) Value: Description source (O*NET), ID: glide-cell-0-11
+														747 cell (selectable) Value: 29-1215.00, ID: glide-cell-1-11
+					627 image js-plotly-tester
+		268 link streamlit.io/cloud
+		271 link (collapsed) Description: App Creator Avatar, Value: share.streamlit.io/user/chelseachangz, Secondary Actions: Expand
+
+The focused UI element is 698 button (expanded) All numbers, Secondary Actions: Collapse

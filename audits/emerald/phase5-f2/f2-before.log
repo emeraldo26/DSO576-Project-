@@ -1,0 +1,38 @@
+test_positive_exposure_card_does_not_show_zero_exposure_warning (analysis.tests.test_f2_metrics.F2MetricChecks.test_positive_exposure_card_does_not_show_zero_exposure_warning) ... 2026-11-29 18:41:05.991 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+FAIL
+test_sort_and_table_keep_exposure_and_depth_separate (analysis.tests.test_f2_metrics.F2MetricChecks.test_sort_and_table_keep_exposure_and_depth_separate) ... 2026-11-29 18:41:06.687 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_task_depth_uses_every_matched_task_including_zeros (analysis.tests.test_f2_metrics.F2MetricChecks.test_task_depth_uses_every_matched_task_including_zeros) ... ok
+test_zero_exposure_job_card_explains_positive_depth (analysis.tests.test_f2_metrics.F2MetricChecks.test_zero_exposure_job_card_explains_positive_depth) ... 2026-11-29 18:41:07.348 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+
+  test_zero_exposure_job_card_explains_positive_depth (analysis.tests.test_f2_metrics.F2MetricChecks.test_zero_exposure_job_card_explains_positive_depth) (soc='29-1215') ... FAIL
+  test_zero_exposure_job_card_explains_positive_depth (analysis.tests.test_f2_metrics.F2MetricChecks.test_zero_exposure_job_card_explains_positive_depth) (soc='29-1011') ... FAIL
+
+======================================================================
+FAIL: test_positive_exposure_card_does_not_show_zero_exposure_warning (analysis.tests.test_f2_metrics.F2MetricChecks.test_positive_exposure_card_does_not_show_zero_exposure_warning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/emerald/Documents/Codex/2026-11-14/conn/DSO576-Project-/analysis/tests/test_f2_metrics.py", line 61, in test_positive_exposure_card_does_not_show_zero_exposure_warning
+    self.assertIn('Task AI depth: **53.09%**', captions)
+AssertionError: 'Task AI depth: **53.09%**' not found in 'Exact ranges Click a bubble to see the job **345 jobs** · Review priority score, high to low · click a row to see the job ↓'
+
+======================================================================
+FAIL: test_zero_exposure_job_card_explains_positive_depth (analysis.tests.test_f2_metrics.F2MetricChecks.test_zero_exposure_job_card_explains_positive_depth) (soc='29-1215')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/emerald/Documents/Codex/2026-11-14/conn/DSO576-Project-/analysis/tests/test_f2_metrics.py", line 47, in test_zero_exposure_job_card_explains_positive_depth
+    self.assertIn(f'Task AI depth: **{depth}**', captions)
+AssertionError: 'Task AI depth: **13.13%**' not found in 'Exact ranges Click a bubble to see the job **345 jobs** · Review priority score, high to low · click a row to see the job ↓'
+
+======================================================================
+FAIL: test_zero_exposure_job_card_explains_positive_depth (analysis.tests.test_f2_metrics.F2MetricChecks.test_zero_exposure_job_card_explains_positive_depth) (soc='29-1011')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/emerald/Documents/Codex/2026-11-14/conn/DSO576-Project-/analysis/tests/test_f2_metrics.py", line 47, in test_zero_exposure_job_card_explains_positive_depth
+    self.assertIn(f'Task AI depth: **{depth}**', captions)
+AssertionError: 'Task AI depth: **9.09%**' not found in 'Exact ranges Click a bubble to see the job **345 jobs** · Review priority score, high to low · click a row to see the job ↓'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.935s
+
+FAILED (failures=3)

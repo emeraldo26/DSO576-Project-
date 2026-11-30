@@ -688,6 +688,18 @@ def details(occupations: pd.DataFrame, tasks: pd.DataFrame, soc: str):
     component_bars(pd.DataFrame([item]), height=150)
 
     st.markdown("**Task AI depth by task**")
+    depth = item.get("average_task_penetration")
+    st.caption(
+        f"Task AI depth: **{percentage(depth)}** across "
+        f"**{integer(item.get('matched_task_count'))} matched tasks** "
+        "(including zero-valued matches). "
+        f"The chart shows the {len(record['top_tasks'])} highest-penetration matched tasks, "
+        "not all tasks used in the average.")
+    if item.get("observed_exposure") == 0 and not missing(depth) and depth > 0:
+        st.info(
+            "0% AI exposure does not mean there is no AI activity in this occupation's tasks. "
+            "The occupation-level exposure score and the matched-task penetration values "
+            "are separate measures; a zero in one does not imply a zero in the other.")
     task_bars(record["top_tasks"])
 
     edu = text_value(item.get("typical_education"))
@@ -704,6 +716,7 @@ def details(occupations: pd.DataFrame, tasks: pd.DataFrame, soc: str):
             "Projected decline (percentage points)": points(item.get("projected_decline_percent_points")),
             "Median annual wage": wage(item.get("median_annual_wage_2025")),
             "Annual openings (persons)": integer(item.get("annual_openings_2025_35")),
+            "AI exposure": percentage(item.get("observed_exposure")),
             "Task AI depth": percentage(item.get("average_task_penetration")),
             "Typical education": text_value(item.get("typical_education")),
             "Related work experience": text_value(item.get("related_work_experience"), category=True),
